@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُرادُورا TV — بث مباشر ومزامنة شاملة</title>
+  <style>
+    :root { --bg:#090d16; --card:#121927; --txt:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --border:#233047; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--txt); padding: 14px; }
+    .wrap { max-width: 1140px; margin: 0 auto; display: grid; gap: 14px; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, button { border-radius: 10px; border: 1px solid #334155; background: #0b1220; color: var(--txt); padding: 9px 12px; font-size: 14px; }
+    input { flex: 1; min-width: 160px; }
+    button { cursor: pointer; background: #1e293b; font-weight: 600; }
+    button.primary { background: var(--accent); color: #05111b; border: none; }
+    .player-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+    video, iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .ticker { margin-top: 10px; background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #bae6fd; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #1e293b; }
+    .badge.ok { color: var(--ok); }
+    .badge.warn { color: var(--warn); }
+    .chat-box { height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+    .msg { background: #162033; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
+    .msg strong { color: var(--accent); display: block; margin-bottom: 2px; }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .fallback-banner { display:none; margin-top:8px; padding:10px 12px; border-radius:10px; background:#2a1d08; border:1px solid #f59e0b; color:#fde68a; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <strong>مُرادُورا TV</strong> <span class="note">— بث ومزامنة تعمل على كل الأجهزة</span>
+        </div>
+        <span id="statusBadge" class="badge warn">وضع المزامنة الشامل (بدون 401)</span>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <input id="titleInput" placeholder="عنوان المقطع" value="بث مُرادُورا المباشر" />
+        <input id="urlInput" placeholder="رابط MP4 مباشر أو YouTube" value="" />
+        <button class="primary" id="loadBtn">تشغيل ومزامنة</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button id="playBtn">▶ تشغيل للجميع</button>
+        <button id="pauseBtn">⏸ إيقاف للجميع</button>
+        <button id="syncNowBtn">🔄 مزامنة الآن</button>
+        <button id="copyLinkBtn">🔗 نسخ رابط المزامنة</button>
+        <a id="ytFallbackLink" href="#" target="_blank" rel="noopener" style="display:none; color:#38bdf8; font-size:13px;">فتح في يوتيوب ↗</a>
+      </div>
+      <div id="embedWarning" class="fallback-banner">
+        تعذّر تضمين المقطع داخل الإطار على هذا الجهاز. استخدم زر «فتح في يوتيوب» أو ضع رابط MP4 مباشر.
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="player-box">
+          <video id="videoEl" controls playsinline muted></video>
+          <iframe id="ytEl" style="display:none;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="ticker" id="tickerBar">شريط مُرادُورا: أهلاً بكم في بث مدينة مُرادُورا المباشر</div>
+        <div class="row" style="margin-top:10px;">
+          <input id="tickerInput" placeholder="رسالة جديدة للشريط..." />
+          <button id="tickerBtn">تحديث الشريط</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>غرفة الدردشة</strong>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="nameInput" placeholder="اسمك" value="مشاهد" />
+        </div>
+        <div class="row">
+          <input id="chatInput" placeholder="اكتب رسالتك..." />
+          <button class="primary" id="sendChatBtn">إرسال</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>ربط Supabase الاختياري (يتحوّل تلقائيًا عند 401)</strong>
+      <div class="row" style="margin-top:8px;">
+        <input id="sbUrl" placeholder="https://xxxx.supabase.co" />
+        <input id="sbKey" placeholder="Supabase anon public key" />
+        <button id="saveSbBtn">حفظ واختبار</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createMouradoraSync, detectMediaType, extractYouTubeId, computePositionSec } from "./mouradora-sync.js";
+
+    const videoEl = document.getElementById("videoEl");
+    const ytEl = document.getElementById("ytEl");
+    const ytFallbackLink = document.getElementById("ytFallbackLink");
+    const embedWarning = document.getElementById("embedWarning");
+    const titleInput = document.getElementById("titleInput");
+    const urlInput = document.getElementById("urlInput");
+    const statusBadge = document.getElementById("statusBadge");
+    const tickerBar = document.getElementById("tickerBar");
+    const chatBox = document.getElementById("chatBox");
+    const sbUrlInput = document.getElementById("sbUrl");
+    const sbKeyInput = document.getElementById("sbKey");
+
+    sbUrlInput.value = localStorage.getItem("mouradora_sb_url") || "";
+    sbKeyInput.value = localStorage.getItem("mouradora_sb_key") || "";
+
+    let currentState = {
+      media_type: "video",
+      media_url: "",
+      title: "بث مُرادُورا المباشر",
+      ticker: "أهلاً بكم في بث مدينة مُرادُورا المباشر",
+      is_playing: false,
+      position_sec: 0,
+      started_at: new Date().toISOString(),
+    };
+
+    let syncEngine = null;
+
+    function appendChat(sender, text) {
+      const div = document.createElement("div");
+      div.className = "msg";
+      div.innerHTML = `<strong>${sender}</strong>${text}`;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function renderState(state, source) {
+      if (state?.__type === "chat" && state.payload) {
+        appendChat(state.payload.sender_name, state.payload.message);
+        return;
+      }
+      currentState = { ...currentState, ...state };
+      if (state.title) titleInput.value = state.title;
+      if (typeof state.media_url === "string") urlInput.value = state.media_url;
+      if (state.ticker) tickerBar.textContent = "شريط مُرادُورا: " + state.ticker;
+
+      const mediaType = state.media_type || detectMediaType(state.media_url);
+      const targetSec = computePositionSec(state);
+      embedWarning.style.display = "none";
+
+      if (!state.media_url) {
+        ytEl.style.display = "none";
+        videoEl.style.display = "block";
+        videoEl.removeAttribute("src");
+        return;
+      }
+
+      if (mediaType === "youtube") {
+        const vid = extractYouTubeId(state.media_url);
+        videoEl.style.display = "none";
+        videoEl.pause();
+        ytEl.style.display = "block";
+        ytFallbackLink.style.display = "inline";
+        ytFallbackLink.href = state.media_url;
+        if (vid) {
+          const desiredSrc = `https://www.youtube.com/embed/${vid}?autoplay=${state.is_playing ? 1 : 0}&start=${Math.floor(targetSec)}&mute=1`;
+          if (ytEl.src !== desiredSrc) ytEl.src = desiredSrc;
+        } else {
+          embedWarning.style.display = "block";
+        }
+      } else {
+        ytEl.style.display = "none";
+        ytEl.src = "";
+        ytFallbackLink.style.display = "none";
+        videoEl.style.display = "block";
+        if (videoEl.src !== state.media_url) {
+          videoEl.src = state.media_url;
+        }
+        const applyTimeAndPlay = () => {
+          if (Math.abs((videoEl.currentTime || 0) - targetSec) > 1.2) {
+            try { videoEl.currentTime = targetSec; } catch {}
+          }
+          if (state.is_playing) videoEl.play().catch(() => {});
+          else videoEl.pause();
+        };
+        if (videoEl.readyState >= 1) applyTimeAndPlay();
+        else videoEl.addEventListener("loadedmetadata", applyTimeAndPlay, { once: true });
+      }
+      console.log("Sync applied:", source);
+    }
+
+    videoEl.addEventListener("error", () => {
+      if (videoEl.getAttribute("src")) embedWarning.style.display = "block";
+    });
+
+    function initSync() {
+      syncEngine?.destroy();
+      syncEngine = createMouradoraSync({
+        supabaseUrl: sbUrlInput.value,
+        supabaseAnonKey: sbKeyInput.value,
+        onState: renderState,
+        onStatus: (st) => {
+          if (st.mode === "supabase_live") {
+            statusBadge.textContent = "متصل بـ Supabase (Realtime)";
+            statusBadge.className = "badge ok";
+          } else {
+            statusBadge.textContent = "وضع المزامنة الشامل (بدون 401)";
+            statusBadge.className = "badge warn";
+          }
+        },
+      });
+      syncEngine.start();
+    }
+
+    document.getElementById("saveSbBtn").onclick = () => {
+      localStorage.setItem("mouradora_sb_url", sbUrlInput.value.trim());
+      localStorage.setItem("mouradora_sb_key", sbKeyInput.value.trim());
+      initSync();
+    };
+
+    document.getElementById("loadBtn").onclick = async () => {
+      const url = urlInput.value.trim();
+      await syncEngine.pushState({
+        ...currentState,
+        title: titleInput.value.trim() || "بث مُرادُورا المباشر",
+        media_url: url,
+        media_type: detectMediaType(url),
+        is_playing: true,
+        position_sec: 0,
+        started_at: new Date().toISOString(),
+      });
+    };
+
+    document.getElementById("playBtn").onclick = async () => {
+      await syncEngine.pushState({
+        ...currentState,
+        is_playing: true,
+        position_sec: videoEl.currentTime || currentState.position_sec || 0,
+        started_at: new Date().toISOString(),
+      });
+    };
+
+    document.getElementById("pauseBtn").onclick = async () => {
+      await syncEngine.pushState({
+        ...currentState,
+        is_playing: false,
+        position_sec: videoEl.currentTime || currentState.position_sec || 0,
+        started_at: new Date().toISOString(),
+      });
+    };
+
+    document.getElementById("tickerBtn").onclick = async () => {
+      const val = document.getElementById("tickerInput").value.trim();
+      if (!val) return;
+      await syncEngine.pushState({
+        ...currentState,
+        ticker: val,
+        position_sec: videoEl.currentTime || currentState.position_sec || 0,
+        started_at: new Date().toISOString(),
+      });
+    };
+
+    document.getElementById("syncNowBtn").onclick = () => renderState(currentState, "manual");
+
+    document.getElementById("copyLinkBtn").onclick = async () => {
+      const shareUrl = await syncEngine.pushState({
+        ...currentState,
+        position_sec: videoEl.currentTime || currentState.position_sec || 0,
+        started_at: new Date().toISOString(),
+      });
+      await navigator.clipboard?.writeText(shareUrl).catch(() => {});
+      alert("تم نسخ رابط المزامنة: " + shareUrl);
+    };
+
+    document.getElementById("sendChatBtn").onclick = async () => {
+      const name = document.getElementById("nameInput").value.trim() || "مشاهد";
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      appendChat(name, text);
+      await syncEngine.sendChat(name, text);
+    };
+
+    initSync();
+  </script>
+</body>
+</html>
