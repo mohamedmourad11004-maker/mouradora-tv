@@ -145,14 +145,17 @@
     .crt-active .tv-screen-inner { filter: contrast(1.08) saturate(1.12); }
 
     @keyframes tickerScrollRTL {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100vw); }
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
     }
     .ticker-track {
       display: inline-flex;
+      align-items: center;
       white-space: nowrap;
+      width: max-content;
+      flex-shrink: 0;
       will-change: transform;
-      animation: tickerScrollRTL 95s linear infinite;
+      animation: tickerScrollRTL 65s linear infinite;
     }
     .ticker-track:hover { animation-play-state: paused; }
 
@@ -393,7 +396,7 @@
                     <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                     <span>شريط مُرادُورا</span>
                   </div>
-                  <div class="relative flex-1 overflow-hidden h-full flex items-center">
+                  <div class="relative flex-1 overflow-hidden h-full flex items-center justify-start" dir="rtl">
                     <div id="ticker-track" class="ticker-track text-xs sm:text-sm font-bold text-white gap-10"></div>
                   </div>
                 </div>
@@ -417,6 +420,10 @@
             </button>
             <button id="next-video-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-surface-deep border theme-accent-border text-xs sm:text-sm font-bold text-white transition active:scale-95">
               <span>⏭</span><span class="hidden sm:inline">التالي</span>
+            </button>
+            <button id="fav-current-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-soft-bg border text-xs sm:text-sm font-bold text-white transition active:scale-95" title="إضافة العرض للمفضلة">
+              <span id="fav-current-icon">🤍</span>
+              <span id="fav-current-label" class="hidden sm:inline">للمفضلة</span>
             </button>
             <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-surface-deep border theme-accent-border text-xs font-bold text-slate-200">
               <button id="mute-btn" type="button" aria-label="كتم أو تشغيل الصوت"><span id="mute-icon">🔇</span></button>
@@ -621,11 +628,35 @@
       <button id="close-drawer-btn" type="button" class="px-2.5 py-1 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white font-bold transition">✕</button>
     </div>
 
-    <div class="grid grid-cols-4 gap-1 p-2 border-b theme-accent-border theme-surface-deep shrink-0">
-      <button type="button" data-drawer-tab="guide" class="drawer-tab-btn py-2 px-1 rounded-xl theme-accent-btn text-[11px] font-black transition text-center">📺 دليل البث</button>
-      <button type="button" data-drawer-tab="city" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[11px] font-bold transition text-center">🏙️ المدينة</button>
-      <button type="button" data-drawer-tab="characters" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[11px] font-bold transition text-center">🦸 الشخصيات</button>
-      <button type="button" data-drawer-tab="owner" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[11px] font-bold transition text-center">🛡️ المالك</button>
+    <div id="drawer-auth-banner" class="p-3 border-b theme-accent-border bg-black/25 shrink-0">
+      <button
+        id="drawer-open-account-btn"
+        type="button"
+        class="w-full py-2.5 px-3 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95 flex items-center justify-center gap-2 shadow-lg"
+      >
+        <span>📧</span>
+        <span id="drawer-auth-btn-label">تسجيل الدخول بالبريد الإلكتروني</span>
+      </button>
+      <div id="drawer-user-summary" class="hidden items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full theme-soft-bg border flex items-center justify-center text-base shrink-0">👤</div>
+          <div class="min-w-0 leading-tight">
+            <div id="drawer-user-name" class="text-xs font-black text-white truncate">مستخدم</div>
+            <div id="drawer-user-email" class="text-[10px] theme-accent-text truncate">user@example.com</div>
+          </div>
+        </div>
+        <button id="drawer-goto-profile-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg theme-soft-bg border text-[11px] font-black theme-accent-text hover:brightness-110 transition">
+          حسابي 📊
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-5 gap-1 p-2 border-b theme-accent-border theme-surface-deep shrink-0">
+      <button type="button" data-drawer-tab="guide" class="drawer-tab-btn py-2 px-1 rounded-xl theme-accent-btn text-[10px] font-black transition text-center">📺 دليل البث</button>
+      <button type="button" data-drawer-tab="city" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">🏙️ المدينة</button>
+      <button type="button" data-drawer-tab="characters" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">🦸 الشخصيات</button>
+      <button type="button" data-drawer-tab="account" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">👤 حسابي</button>
+      <button type="button" data-drawer-tab="owner" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">🛡️ المالك</button>
     </div>
 
     <div class="flex-1 overflow-y-auto p-4 space-y-4">
@@ -651,6 +682,100 @@
           <p id="characters-world-summary-display" class="text-xs text-slate-200 leading-relaxed"></p>
         </div>
         <div id="drawer-characters-cards" class="space-y-3"></div>
+      </div>
+
+      <div id="drawer-tab-account" class="drawer-tab-content hidden space-y-4">
+        <div id="user-login-screen" class="p-4 rounded-2xl theme-surface-deep border theme-accent-border space-y-3">
+          <div class="text-center space-y-1">
+            <div class="text-3xl">📧</div>
+            <div class="text-sm font-black text-white">تسجيل الدخول بالبريد الإلكتروني</div>
+            <div class="text-[11px] text-slate-300">احفظ إحصائيات مشاهداتك ومحتواك المفضل لكل حساب على حدة</div>
+          </div>
+          <form id="user-login-form" class="space-y-2.5">
+            <input
+              id="user-name-input"
+              type="text"
+              maxlength="24"
+              placeholder="اسمك (مثال: أحمد)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none"
+            />
+            <input
+              id="user-email-input"
+              type="email"
+              required
+              placeholder="البريد الإلكتروني (example@mail.com)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none text-left"
+              dir="ltr"
+            />
+            <button type="submit" class="w-full py-2.5 rounded-xl theme-accent-btn font-black text-xs sm:text-sm transition active:scale-95">
+              دخول وحفظ مزاياي ✨
+            </button>
+          </form>
+          <p id="user-login-error" class="hidden text-center text-xs text-rose-400 font-bold">يرجى إدخال بريد إلكتروني صحيح!</p>
+          <div class="p-3 rounded-xl bg-black/25 border border-white/10 space-y-1.5 text-[11px] text-slate-300">
+            <div class="font-black theme-accent-text">✨ مزايا الأعضاء المسجلين:</div>
+            <div>• 📊 إحصائيات شخصية لعدد المشاهدات ودقائق المتابعة</div>
+            <div>• ❤️ قائمة مفضلة خاصة بالعروض والبطاقات</div>
+            <div>• 💬 تعبئة اسمك تلقائياً في الدردشة وطلبات الشريط</div>
+          </div>
+        </div>
+
+        <div id="user-dashboard" class="hidden space-y-3.5">
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="profile-display-name" class="text-sm font-black text-white truncate">أهلاً بك</div>
+              <div id="profile-display-email" class="text-[11px] theme-accent-text truncate" dir="ltr"></div>
+            </div>
+            <button id="user-logout-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-[11px] font-bold hover:bg-rose-500/30 transition">
+              خروج
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">📊 إحصائيات مشاهداتك</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-views-count" class="text-lg font-black theme-accent-text tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">عروض شاهدتها</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-minutes-count" class="text-lg font-black text-emerald-300 tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">دقائق مشاهدة</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-messages-count" class="text-lg font-black text-sky-300 tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">رسائل دردشة</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-votes-count" class="text-lg font-black text-rose-300 tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">تصويتاتك</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black theme-accent-text">❤️ المحتوى المفضل لديك</h4>
+              <span id="user-favorites-count" class="px-2 py-0.5 rounded-full theme-soft-bg border text-[10px] font-black theme-accent-text">0</span>
+            </div>
+            <div id="user-favorites-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">🔗 ربط الأجهزة والمزامنة المشتركة</h4>
+            <p class="text-[11px] text-slate-300 leading-relaxed">الصق رابط المشاركة الجاهز من المالك لتفعيل البث والدردشة المشتركة على هذا الجهاز تلقائياً:</p>
+            <input
+              id="user-sync-link-input"
+              type="url"
+              placeholder="https://...?sb_url=...&sb_key=..."
+              class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none text-left"
+              dir="ltr"
+            />
+            <button id="user-apply-sync-link-btn" type="button" class="w-full py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">
+              تفعيل رابط ربط الأجهزة 🔗
+            </button>
+          </div>
+        </div>
       </div>
 
       <div id="drawer-tab-owner" class="drawer-tab-content hidden space-y-4">
@@ -773,6 +898,17 @@
           </div>
 
           <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">☁️ ربط Supabase للمزامنة المشتركة</h4>
+            <input id="admin-sb-url" type="url" placeholder="Project URL (https://xxxx.supabase.co)" class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none text-left" dir="ltr" />
+            <input id="admin-sb-key" type="password" placeholder="Publishable / anon key" class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none text-left" dir="ltr" />
+            <div class="flex gap-2">
+              <button id="admin-save-sb-btn" type="button" class="flex-1 py-2 rounded-xl theme-accent-btn text-xs font-black">حفظ وتفعيل الربط</button>
+              <button id="admin-clear-sb-btn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-bold">إيقاف</button>
+            </div>
+            <button id="admin-copy-share-link-btn" type="button" class="w-full py-2 rounded-xl theme-soft-bg border text-xs font-black theme-accent-text transition active:scale-95">🔗 نسخ رابط المشاركة الجاهز للأجهزة</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
             <h4 class="text-xs font-black theme-accent-text">🔑 إدارة الدردشة ورمز المرور</h4>
             <button id="admin-clear-chat-btn" type="button" class="w-full py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-bold">مسح رسائل الدردشة</button>
             <div class="flex gap-2">
@@ -825,6 +961,179 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const USERS_DB_KEY = 'mouradora_users_db_v1';
+      const CURRENT_USER_KEY = 'mouradora_current_user_email_v1';
+
+      function loadUsersDB() {
+        try {
+          const raw = localStorage.getItem(USERS_DB_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveUsersDB(db) {
+        try {
+          localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+        } catch (e) {}
+      }
+
+      let usersDB = loadUsersDB();
+      let currentUserEmail = localStorage.getItem(CURRENT_USER_KEY) || null;
+      if (currentUserEmail && !usersDB[currentUserEmail]) {
+        currentUserEmail = null;
+        localStorage.removeItem(CURRENT_USER_KEY);
+      }
+
+      function getCurrentUser() {
+        return currentUserEmail && usersDB[currentUserEmail] ? usersDB[currentUserEmail] : null;
+      }
+
+      function persistCurrentUser() {
+        saveUsersDB(usersDB);
+        renderUserUI();
+      }
+
+      function trackView(title) {
+        const user = getCurrentUser();
+        if (!user) return;
+        user.stats.views = (user.stats.views || 0) + 1;
+        user.lastWatched = title || user.lastWatched;
+        persistCurrentUser();
+      }
+
+      function trackMessage() {
+        const user = getCurrentUser();
+        if (!user) return;
+        user.stats.messages = (user.stats.messages || 0) + 1;
+        persistCurrentUser();
+      }
+
+      function trackVote() {
+        const user = getCurrentUser();
+        if (!user) return;
+        user.stats.votes = (user.stats.votes || 0) + 1;
+        persistCurrentUser();
+      }
+
+      function isItemFavorited(id) {
+        const user = getCurrentUser();
+        if (!user || !Array.isArray(user.favorites)) return false;
+        return user.favorites.some((f) => f.id === id);
+      }
+
+      function toggleFavorite(item) {
+        const user = getCurrentUser();
+        if (!user) {
+          showToast('📧 سجّل دخولك بالبريد الإلكتروني أولاً لحفظ المفضلة!');
+          openDrawer();
+          switchDrawerTab('account');
+          return;
+        }
+        if (!Array.isArray(user.favorites)) user.favorites = [];
+        const existsIdx = user.favorites.findIndex((f) => f.id === item.id);
+        if (existsIdx >= 0) {
+          user.favorites.splice(existsIdx, 1);
+          showToast(`تمت إزالة "${item.title}" من المفضلة`);
+        } else {
+          user.favorites.unshift({
+            id: item.id,
+            title: item.title,
+            category: item.category || 'عرض مباشر'
+          });
+          showToast(`❤️ تمت إضافة "${item.title}" إلى مفضلتك!`);
+        }
+        persistCurrentUser();
+        updateFavCurrentButton();
+        renderSectionCards();
+      }
+
+      function updateFavCurrentButton() {
+        const current = videoPlaylist[currentVideoIdx];
+        const icon = document.getElementById('fav-current-icon');
+        const label = document.getElementById('fav-current-label');
+        if (!current || !icon) return;
+        const fav = isItemFavorited(`vid_${current.title}`);
+        icon.textContent = fav ? '❤️' : '🤍';
+        if (label) label.textContent = fav ? 'في المفضلة' : 'للمفضلة';
+      }
+
+      function renderUserUI() {
+        const user = getCurrentUser();
+        const openAccBtn = document.getElementById('drawer-open-account-btn');
+        const summaryBox = document.getElementById('drawer-user-summary');
+        const loginScreen = document.getElementById('user-login-screen');
+        const userDash = document.getElementById('user-dashboard');
+
+        if (user) {
+          openAccBtn?.classList.add('hidden');
+          summaryBox?.classList.remove('hidden');
+          summaryBox?.classList.add('flex');
+          document.getElementById('drawer-user-name').textContent = user.name;
+          document.getElementById('drawer-user-email').textContent = user.email;
+
+          loginScreen?.classList.add('hidden');
+          userDash?.classList.remove('hidden');
+
+          document.getElementById('profile-display-name').textContent = `مرحباً، ${user.name}`;
+          document.getElementById('profile-display-email').textContent = user.email;
+          document.getElementById('stat-views-count').textContent = user.stats.views || 0;
+          document.getElementById('stat-minutes-count').textContent = user.stats.minutes || 0;
+          document.getElementById('stat-messages-count').textContent = user.stats.messages || 0;
+          document.getElementById('stat-votes-count').textContent = user.stats.votes || 0;
+
+          const favs = user.favorites || [];
+          document.getElementById('user-favorites-count').textContent = favs.length;
+          const favListEl = document.getElementById('user-favorites-list');
+          if (favListEl) {
+            favListEl.innerHTML = favs.length
+              ? favs.map((f) => `
+                <div class="p-2.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold text-white truncate">❤️ ${f.title}</div>
+                    <div class="text-[10px] theme-accent-text">${f.category || 'محتوى مفضل'}</div>
+                  </div>
+                  <button type="button" data-unfav-id="${f.id}" class="unfav-item-btn shrink-0 px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">إزالة</button>
+                </div>
+              `).join('')
+              : '<p class="text-[11px] text-slate-400 text-center py-3">لم تضف أي محتوى للمفضلة بعد. اضغط على زر ❤️ بجانب أدوات التشغيل أو البطاقات.</p>';
+
+            favListEl.querySelectorAll('.unfav-item-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const id = btn.dataset.unfavId;
+                user.favorites = (user.favorites || []).filter((x) => x.id !== id);
+                persistCurrentUser();
+                updateFavCurrentButton();
+                renderSectionCards();
+              });
+            });
+          }
+
+          const chatNameInp = document.getElementById('chat-name-input');
+          const tickerNameInp = document.getElementById('ticker-name-input');
+          if (chatNameInp && !chatNameInp.value.trim()) chatNameInp.value = user.name;
+          if (tickerNameInp && !tickerNameInp.value.trim()) tickerNameInp.value = user.name;
+        } else {
+          openAccBtn?.classList.remove('hidden');
+          summaryBox?.classList.add('hidden');
+          summaryBox?.classList.remove('flex');
+          loginScreen?.classList.remove('hidden');
+          userDash?.classList.add('hidden');
+        }
+        updateFavCurrentButton();
+      }
+
+      setInterval(() => {
+        const user = getCurrentUser();
+        if (user && liveVideo && !liveVideo.paused) {
+          user.stats.minutes = (user.stats.minutes || 0) + 1;
+          saveUsersDB(usersDB);
+          const minEl = document.getElementById('stat-minutes-count');
+          if (minEl) minEl.textContent = user.stats.minutes;
+        }
+      }, 60000);
+
       let customTextMap = {};
       try {
         const savedLabels = localStorage.getItem('mouradora_all_words_v1');
@@ -960,7 +1269,335 @@
         }, 3000);
       }
 
-      let tickerMessages = [
+      // === طبقة المزامنة المشتركة لعدة متابعين في نفس الوقت ===
+      const MOURADORA_SYNC_CONFIG = {
+        // لتفعيل المشاركة تلقائياً لكل من يفتح الملف، غيّر enabled إلى true وضع بيانات مشروع Supabase هنا:
+        enabled: false,
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        channelRoom: 'mouradora-tv-live-v1',
+        stateTable: 'mouradora_state'
+      };
+
+      let chatHistory = [];
+      try {
+        const savedChat = localStorage.getItem('mouradora_chat_history_v1');
+        if (savedChat) chatHistory = JSON.parse(savedChat);
+      } catch (e) {}
+
+      function saveChatHistory() {
+        chatHistory = chatHistory.slice(-50);
+        try {
+          localStorage.setItem('mouradora_chat_history_v1', JSON.stringify(chatHistory));
+        } catch (e) {}
+        saveRemoteState('chat_history', chatHistory);
+      }
+
+      function renderChatHistory() {
+        if (!chatFeed) return;
+        chatFeed.innerHTML = '';
+        chatHistory.forEach((m) => {
+          appendChatMessage(m.name, m.msg, m.avatar || '🌟', m.senderId === FOLLOWER_CLIENT_ID);
+        });
+      }
+
+      function syncPlayerState() {
+        if (!liveVideo) return;
+        const state = {
+          idx: currentVideoIdx,
+          currentTime: Math.floor(liveVideo.currentTime || 0),
+          paused: liveVideo.paused,
+          updatedAt: Date.now()
+        };
+        saveRemoteState('live_player_state', state);
+        broadcastSyncEvent('player_state', state);
+      }
+
+      function applyRemotePlayerState(state) {
+        if (!state || !liveVideo) return;
+        if (typeof state.idx === 'number' && state.idx !== currentVideoIdx && state.idx >= 0 && state.idx < videoPlaylist.length) {
+          loadVideoAtIndex(state.idx);
+        }
+        const targetTime = Number(state.currentTime || 0);
+        if (Math.abs((liveVideo.currentTime || 0) - targetTime) > 3) {
+          try { liveVideo.currentTime = targetTime; } catch (e) {}
+        }
+        const icon = document.getElementById('play-pause-icon');
+        const label = document.getElementById('play-pause-label');
+        if (state.paused && !liveVideo.paused) {
+          liveVideo.pause();
+          pausedOverlay?.classList.remove('hidden');
+          if (icon) icon.textContent = '▶️';
+          if (label) label.textContent = 'تشغيل';
+          document.body.classList.remove('video-playing-smooth');
+        } else if (!state.paused && liveVideo.paused) {
+          liveVideo.play().catch(() => {});
+          pausedOverlay?.classList.add('hidden');
+          if (icon) icon.textContent = '⏸';
+          if (label) label.textContent = 'إيقاف مؤقت';
+          document.body.classList.add('video-playing-smooth');
+        }
+      }
+
+      const SYNC_OVERRIDE_KEY = 'mouradora_supabase_override_v1';
+      const FOLLOWER_CLIENT_ID = 'client_' + Math.random().toString(36).slice(2, 10);
+      const localTabChannel = ('BroadcastChannel' in window)
+        ? new BroadcastChannel('mouradora-tv-local-sync-v1')
+        : null;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qUrl = params.get('sb_url');
+        const qKey = params.get('sb_key');
+        if (qUrl && qKey) {
+          MOURADORA_SYNC_CONFIG.supabaseUrl = qUrl.trim();
+          MOURADORA_SYNC_CONFIG.supabaseAnonKey = qKey.trim();
+          MOURADORA_SYNC_CONFIG.enabled = true;
+        } else {
+          const savedOverride = localStorage.getItem(SYNC_OVERRIDE_KEY);
+          if (savedOverride) {
+            const parsed = JSON.parse(savedOverride);
+            if (parsed && parsed.supabaseUrl && parsed.supabaseAnonKey) {
+              MOURADORA_SYNC_CONFIG.supabaseUrl = parsed.supabaseUrl;
+              MOURADORA_SYNC_CONFIG.supabaseAnonKey = parsed.supabaseAnonKey;
+              MOURADORA_SYNC_CONFIG.enabled = Boolean(parsed.enabled);
+            }
+          }
+        }
+      } catch (e) {}
+
+      function isSupabaseConfigured() {
+        return Boolean(
+          MOURADORA_SYNC_CONFIG.enabled &&
+          MOURADORA_SYNC_CONFIG.supabaseUrl &&
+          MOURADORA_SYNC_CONFIG.supabaseAnonKey
+        );
+      }
+
+      async function saveRemoteState(key, value) {
+        if (!isSupabaseConfigured()) return;
+        try {
+          const url = `${MOURADORA_SYNC_CONFIG.supabaseUrl.replace(/\/+$/, '')}/rest/v1/${MOURADORA_SYNC_CONFIG.stateTable}?on_conflict=key`;
+          await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': MOURADORA_SYNC_CONFIG.supabaseAnonKey,
+              'Authorization': `Bearer ${MOURADORA_SYNC_CONFIG.supabaseAnonKey}`,
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify([{ key, value, updated_at: new Date().toISOString() }])
+          });
+        } catch (e) {}
+      }
+
+      async function loadRemoteInitialState() {
+        if (!isSupabaseConfigured()) return;
+        try {
+          const url = `${MOURADORA_SYNC_CONFIG.supabaseUrl.replace(/\/+$/, '')}/rest/v1/${MOURADORA_SYNC_CONFIG.stateTable}?select=key,value`;
+          const res = await fetch(url, {
+            headers: {
+              'apikey': MOURADORA_SYNC_CONFIG.supabaseAnonKey,
+              'Authorization': `Bearer ${MOURADORA_SYNC_CONFIG.supabaseAnonKey}`
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          if (!Array.isArray(rows)) return;
+          rows.forEach((row) => {
+            if (!row || !row.key) return;
+            if (row.key === 'ticker_messages' && Array.isArray(row.value)) {
+              tickerMessages = row.value;
+              try { localStorage.setItem('mouradora_ticker_messages', JSON.stringify(tickerMessages)); } catch (e) {}
+              renderTicker();
+            } else if (row.key === 'ticker_requests' && Array.isArray(row.value)) {
+              pendingTickerRequests = row.value;
+              try { localStorage.setItem('mouradora_ticker_requests', JSON.stringify(pendingTickerRequests)); } catch (e) {}
+              renderTickerRequests();
+            } else if (row.key === 'schedule_data' && row.value && typeof row.value === 'object') {
+              scheduleData = row.value;
+              try { localStorage.setItem('mouradora_schedule_v1', JSON.stringify(scheduleData)); } catch (e) {}
+              renderSchedule();
+              if (isOwnerLoggedIn) renderAdminScheduleList();
+            } else if (row.key === 'suggestions_data' && Array.isArray(row.value)) {
+              suggestions = row.value;
+              try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+              renderSuggestions();
+            } else if (row.key === 'live_channel_idx' && typeof row.value === 'number') {
+              if (row.value !== currentVideoIdx && row.value >= 0 && row.value < videoPlaylist.length) {
+                loadVideoAtIndex(row.value);
+              }
+            } else if (row.key === 'chat_history' && Array.isArray(row.value)) {
+              chatHistory = row.value.slice(-50);
+              try { localStorage.setItem('mouradora_chat_history_v1', JSON.stringify(chatHistory)); } catch (e) {}
+              renderChatHistory();
+            } else if (row.key === 'live_player_state' && row.value && typeof row.value === 'object') {
+              applyRemotePlayerState(row.value);
+            }
+          });
+        } catch (e) {}
+      }
+
+      let syncSocket = null;
+      let syncStatusEl = null;
+      let syncPollTimer = null;
+      let syncHeartbeatTimer = null;
+      let syncReconnectTimer = null;
+      const activeFollowersMap = new Map();
+
+      function updateFollowerPresenceDisplay() {
+        activeFollowersMap.set(FOLLOWER_CLIENT_ID, Date.now());
+        const cutoff = Date.now() - 25000;
+        for (const [id, ts] of activeFollowersMap.entries()) {
+          if (ts < cutoff) activeFollowersMap.delete(id);
+        }
+        const liveCountEl = document.getElementById('chat-online-count');
+        if (liveCountEl && isSupabaseConfigured()) {
+          const syncedCount = 1428 + Math.max(0, activeFollowersMap.size - 1);
+          liveCountEl.textContent = syncedCount.toLocaleString('en-US');
+        }
+      }
+
+      function ensureSyncBadge() {
+        const footerRight = document.querySelector('footer .flex.items-center.gap-3');
+        if (!footerRight || document.getElementById('sync-mode-badge')) return;
+        syncStatusEl = document.createElement('span');
+        syncStatusEl.id = 'sync-mode-badge';
+        syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-200 font-bold';
+        syncStatusEl.textContent = MOURADORA_SYNC_CONFIG.enabled ? '● مزامنة مباشرة' : '○ وضع محلي (بانتظار الربط)';
+        footerRight.prepend(syncStatusEl);
+      }
+
+      function broadcastSyncEvent(type, payload) {
+        const envelope = { type, payload, senderId: FOLLOWER_CLIENT_ID, ts: Date.now() };
+        if (localTabChannel) {
+          try { localTabChannel.postMessage(envelope); } catch (e) {}
+        }
+        if (!MOURADORA_SYNC_CONFIG.enabled || !syncSocket || syncSocket.readyState !== WebSocket.OPEN) return;
+        try {
+          syncSocket.send(JSON.stringify({
+            topic: `realtime:${MOURADORA_SYNC_CONFIG.channelRoom}`,
+            event: 'broadcast',
+            payload: { type: 'sync', event: type, payload: envelope }
+          }));
+        } catch (e) {}
+      }
+
+      function applyRemoteSyncEvent(msg) {
+        if (!msg || !msg.type) return;
+        if (msg.senderId && msg.senderId === FOLLOWER_CLIENT_ID && msg.type !== 'presence_ping') return;
+        if (msg.type === 'presence_ping') {
+          activeFollowersMap.set(msg.senderId || ('peer_' + Date.now()), Date.now());
+          updateFollowerPresenceDisplay();
+        } else if (msg.type === 'ticker_update' && Array.isArray(msg.payload)) {
+          tickerMessages = msg.payload;
+          try { localStorage.setItem('mouradora_ticker_messages', JSON.stringify(tickerMessages)); } catch (e) {}
+          renderTicker();
+        } else if (msg.type === 'ticker_request' && msg.payload) {
+          if (!pendingTickerRequests.some((r) => r.id === msg.payload.id)) {
+            pendingTickerRequests.unshift(msg.payload);
+            try { localStorage.setItem('mouradora_ticker_requests', JSON.stringify(pendingTickerRequests)); } catch (e) {}
+            renderTickerRequests();
+          }
+        } else if (msg.type === 'ticker_requests_sync' && Array.isArray(msg.payload)) {
+          pendingTickerRequests = msg.payload;
+          try { localStorage.setItem('mouradora_ticker_requests', JSON.stringify(pendingTickerRequests)); } catch (e) {}
+          renderTickerRequests();
+        } else if (msg.type === 'chat_message' && msg.payload) {
+          appendChatMessage(msg.payload.name, msg.payload.msg, msg.payload.avatar || '🌟', false);
+        } else if (msg.type === 'schedule_update' && msg.payload) {
+          scheduleData = msg.payload;
+          try { localStorage.setItem('mouradora_schedule_v1', JSON.stringify(scheduleData)); } catch (e) {}
+          renderSchedule();
+          if (isOwnerLoggedIn) renderAdminScheduleList();
+        } else if (msg.type === 'suggestions_update' && Array.isArray(msg.payload)) {
+          suggestions = msg.payload;
+          try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+          renderSuggestions();
+        } else if (msg.type === 'channel_idx' && typeof msg.payload === 'number') {
+          if (msg.payload !== currentVideoIdx && msg.payload >= 0 && msg.payload < videoPlaylist.length) {
+            loadVideoAtIndex(msg.payload);
+          }
+        } else if (msg.type === 'player_state' && msg.payload && typeof msg.payload === 'object') {
+          applyRemotePlayerState(msg.payload);
+        }
+      }
+
+      if (localTabChannel) {
+        localTabChannel.onmessage = (ev) => applyRemoteSyncEvent(ev.data);
+      }
+
+      function initRealtimeSync() {
+        ensureSyncBadge();
+        updateFollowerPresenceDisplay();
+        if (syncPollTimer) clearInterval(syncPollTimer);
+        if (syncHeartbeatTimer) clearInterval(syncHeartbeatTimer);
+        if (syncReconnectTimer) clearTimeout(syncReconnectTimer);
+
+        if (!isSupabaseConfigured()) {
+          return;
+        }
+
+        loadRemoteInitialState();
+        syncPollTimer = setInterval(loadRemoteInitialState, 6000);
+        syncHeartbeatTimer = setInterval(() => {
+          broadcastSyncEvent('presence_ping', { clientId: FOLLOWER_CLIENT_ID });
+          updateFollowerPresenceDisplay();
+        }, 10000);
+
+        try {
+          const wsUrl = MOURADORA_SYNC_CONFIG.supabaseUrl
+            .replace(/^https:\/\//, 'wss://')
+            .replace(/^http:\/\//, 'ws://') +
+            `/realtime/v1/websocket?apikey=${encodeURIComponent(MOURADORA_SYNC_CONFIG.supabaseAnonKey)}&vsn=1.0.0`;
+
+          if (syncSocket) {
+            try { syncSocket.close(); } catch (e) {}
+          }
+          syncSocket = new WebSocket(wsUrl);
+          syncSocket.onopen = () => {
+            if (syncStatusEl) {
+              syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold';
+              syncStatusEl.textContent = '● مزامنة مشتركة نشطة';
+            }
+            syncSocket.send(JSON.stringify({
+              topic: `realtime:${MOURADORA_SYNC_CONFIG.channelRoom}`,
+              event: 'phx_join',
+              payload: {
+                config: {
+                  broadcast: { self: false },
+                  postgres_changes: [
+                    { event: '*', schema: 'public', table: MOURADORA_SYNC_CONFIG.stateTable }
+                  ]
+                }
+              },
+              ref: '1'
+            }));
+            broadcastSyncEvent('presence_ping', { clientId: FOLLOWER_CLIENT_ID });
+          };
+          syncSocket.onmessage = (event) => {
+            try {
+              const data = JSON.parse(event.data);
+              if (data.event === 'broadcast' && data.payload && data.payload.payload) {
+                applyRemoteSyncEvent(data.payload.payload);
+              } else if (data.event === 'postgres_changes') {
+                loadRemoteInitialState();
+              }
+            } catch (e) {}
+          };
+          syncSocket.onclose = () => {
+            if (syncStatusEl) {
+              syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-200 font-bold';
+              syncStatusEl.textContent = '○ إعادة اتصال تلقائية...';
+            }
+            if (isSupabaseConfigured()) {
+              syncReconnectTimer = setTimeout(initRealtimeSync, 4000);
+            }
+          };
+        } catch (e) {}
+      }
+
+            let tickerMessages = [
         '🌟 أهلاً بكم في قناة مُرادُورا للأنيميشن المباشر 24/7!',
         '📺 بث متواصل لأروع أفلام ومسلسلات الكرتون والمغامرات.',
         '📩 أرسل رسالتك عبر نموذج الطلبات لتُعرض على الشريط بعد موافقة المالك.'
@@ -980,12 +1617,14 @@
         try {
           localStorage.setItem('mouradora_ticker_requests', JSON.stringify(pendingTickerRequests));
         } catch (e) {}
+        saveRemoteState('ticker_requests', pendingTickerRequests);
       }
 
       function saveTickerMessages() {
         try {
           localStorage.setItem('mouradora_ticker_messages', JSON.stringify(tickerMessages));
         } catch (e) {}
+        saveRemoteState('ticker_messages', tickerMessages);
       }
 
       function renderTickerRequests() {
@@ -1022,6 +1661,8 @@
             pendingTickerRequests = pendingTickerRequests.filter((r) => r.id !== id);
             saveTickerRequests();
             renderTickerRequests();
+            broadcastSyncEvent('ticker_update', tickerMessages);
+            broadcastSyncEvent('ticker_requests_sync', pendingTickerRequests);
             showToast('✅ تم قبول الرسالة ونشرها على شريط القناة!');
           });
         });
@@ -1078,6 +1719,7 @@
         try {
           localStorage.setItem('mouradora_schedule_v1', JSON.stringify(scheduleData));
         } catch (e) {}
+        saveRemoteState('schedule_data', scheduleData);
       }
 
       const liveVideo = document.getElementById('live-video');
@@ -1190,12 +1832,14 @@
           if (icon) icon.textContent = '⏸';
           if (label) label.textContent = 'إيقاف مؤقت';
           document.body.classList.add('video-playing-smooth');
+          syncPlayerState();
         } else {
           liveVideo.pause();
           pausedOverlay?.classList.remove('hidden');
           if (icon) icon.textContent = '▶️';
           if (label) label.textContent = 'تشغيل';
           document.body.classList.remove('video-playing-smooth');
+          syncPlayerState();
         }
       }
 
@@ -1247,6 +1891,8 @@
         const item = videoPlaylist[currentVideoIdx];
         if (screenShowTitle) screenShowTitle.textContent = item.title;
         if (screenShowGenre) screenShowGenre.textContent = item.genre || 'بث مباشر • HD';
+        updateFavCurrentButton();
+        trackView(item.title);
         if (liveVideo && !useCanvasFallback) {
           liveIframe?.classList.add('hidden');
           canvas?.classList.add('hidden');
@@ -1261,8 +1907,22 @@
 
       document.getElementById('next-video-btn')?.addEventListener('click', () => {
         loadVideoAtIndex(currentVideoIdx + 1);
+        saveRemoteState('live_channel_idx', currentVideoIdx);
+        broadcastSyncEvent('channel_idx', currentVideoIdx);
+        syncPlayerState();
         showToast('⏭ تم الانتقال للعرض التالي');
       });
+
+      document.getElementById('fav-current-btn')?.addEventListener('click', () => {
+        const current = videoPlaylist[currentVideoIdx];
+        if (!current) return;
+        toggleFavorite({
+          id: `vid_${current.title}`,
+          title: current.title,
+          category: current.genre || 'بث مباشر'
+        });
+      });
+
       document.getElementById('toggle-ticker-btn')?.addEventListener('click', toggleTicker);
       document.getElementById('toggle-engine-btn')?.addEventListener('click', () => {
         useCanvasFallback = !useCanvasFallback;
@@ -1333,13 +1993,94 @@
         document.querySelectorAll('.drawer-tab-btn').forEach((btn) => {
           const isActive = btn.dataset.drawerTab === tabName;
           btn.className = isActive
-            ? 'drawer-tab-btn py-2 px-1 rounded-xl theme-accent-btn text-[11px] font-black transition text-center'
-            : 'drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[11px] font-bold transition text-center';
+            ? 'drawer-tab-btn py-2 px-1 rounded-xl theme-accent-btn text-[10px] font-black transition text-center'
+            : 'drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center';
         });
       }
 
       document.querySelectorAll('.drawer-tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchDrawerTab(btn.dataset.drawerTab));
+      });
+
+      document.getElementById('drawer-open-account-btn')?.addEventListener('click', () => {
+        switchDrawerTab('account');
+      });
+      document.getElementById('drawer-goto-profile-btn')?.addEventListener('click', () => {
+        switchDrawerTab('account');
+      });
+
+      document.getElementById('user-login-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInp = document.getElementById('user-email-input');
+        const nameInp = document.getElementById('user-name-input');
+        const errEl = document.getElementById('user-login-error');
+        const email = emailInp.value.trim().toLowerCase();
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!validEmail) {
+          errEl?.classList.remove('hidden');
+          return;
+        }
+        errEl?.classList.add('hidden');
+
+        const displayName = nameInp.value.trim() || email.split('@')[0];
+        if (!usersDB[email]) {
+          usersDB[email] = {
+            email,
+            name: displayName,
+            stats: { views: 1, minutes: 0, messages: 0, votes: 0 },
+            favorites: []
+          };
+        } else if (nameInp.value.trim()) {
+          usersDB[email].name = nameInp.value.trim();
+        }
+
+        currentUserEmail = email;
+        localStorage.setItem(CURRENT_USER_KEY, email);
+        emailInp.value = '';
+        nameInp.value = '';
+        persistCurrentUser();
+        renderSectionCards();
+        showToast(`✅ مرحباً بك يا ${usersDB[email].name}! تم حفظ مزايا حسابك`);
+      });
+
+      document.getElementById('user-logout-btn')?.addEventListener('click', () => {
+        currentUserEmail = null;
+        localStorage.removeItem(CURRENT_USER_KEY);
+        renderUserUI();
+        renderSectionCards();
+        showToast('تم تسجيل الخروج من حسابك');
+      });
+
+      document.getElementById('user-apply-sync-link-btn')?.addEventListener('click', () => {
+        const inp = document.getElementById('user-sync-link-input');
+        const rawLink = (inp?.value || '').trim();
+        if (!rawLink) {
+          showToast('الصق رابط ربط الأجهزة أولاً');
+          return;
+        }
+        try {
+          const parsedUrl = new URL(rawLink, window.location.href);
+          const qUrl = (parsedUrl.searchParams.get('sb_url') || '').trim();
+          const qKey = (parsedUrl.searchParams.get('sb_key') || '').trim();
+          if (!qUrl || !qKey) {
+            showToast('الرابط غير مكتمل: يجب أن يحتوي على sb_url و sb_key');
+            return;
+          }
+          MOURADORA_SYNC_CONFIG.supabaseUrl = qUrl;
+          MOURADORA_SYNC_CONFIG.supabaseAnonKey = qKey;
+          MOURADORA_SYNC_CONFIG.enabled = true;
+          try {
+            localStorage.setItem(SYNC_OVERRIDE_KEY, JSON.stringify({ supabaseUrl: qUrl, supabaseAnonKey: qKey, enabled: true }));
+          } catch (e) {}
+          if (sbUrlInp) sbUrlInp.value = qUrl;
+          if (sbKeyInp) sbKeyInp.value = qKey;
+          if (inp) inp.value = '';
+          initRealtimeSync();
+          showToast('✅ تم تفعيل ربط الأجهزة والمزامنة المشتركة بنجاح!');
+        } catch (e) {
+          showToast('تأكد من إدخال رابط صحيح');
+        }
       });
 
       let worldDescriptions = {
@@ -1413,18 +2154,38 @@
           const container = document.getElementById(`drawer-${sec}-cards`);
           if (!container) return;
           const items = sectionCards[sec] || [];
-          container.innerHTML = items.map((card) => `
+          container.innerHTML = items.map((card) => {
+            const fav = isItemFavorited(`card_${card.id}`);
+            return `
             <div class="rounded-2xl overflow-hidden theme-surface-deep border theme-accent-border shadow-md">
               ${card.img ? `<img src="${card.img}" alt="${card.title}" onerror="this.onerror=null;this.src='https://placehold.co/600x320/112240/fbbf24?text=MOURADORA';" class="w-full h-36 object-cover bg-black/30" />` : ''}
               <div class="p-3 space-y-1.5">
                 <div class="flex items-start justify-between gap-2">
                   <h5 class="text-sm font-black text-white">${card.title}</h5>
-                  ${isOwnerLoggedIn ? `<button type="button" data-del-sec="${sec}" data-del-id="${card.id}" class="del-card-btn shrink-0 px-2 py-0.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">حذف</button>` : ''}
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-fav-sec="${sec}" data-fav-id="${card.id}" class="fav-card-btn px-2 py-0.5 rounded-lg bg-black/30 border border-white/15 text-xs hover:brightness-125 transition" title="إضافة للمفضلة">${fav ? '❤️' : '🤍'}</button>
+                    ${isOwnerLoggedIn ? `<button type="button" data-del-sec="${sec}" data-del-id="${card.id}" class="del-card-btn px-2 py-0.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">حذف</button>` : ''}
+                  </div>
                 </div>
                 <p class="text-xs text-slate-300 leading-relaxed">${card.desc}</p>
               </div>
             </div>
-          `).join('') || `<p class="text-xs text-slate-400 text-center py-4">لا توجد بطاقات بعد في هذا القسم.</p>`;
+          `;
+          }).join('') || `<p class="text-xs text-slate-400 text-center py-4">لا توجد بطاقات بعد في هذا القسم.</p>`;
+        });
+
+        document.querySelectorAll('.fav-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sec = btn.dataset.favSec;
+            const id = Number(btn.dataset.favId);
+            const card = (sectionCards[sec] || []).find((c) => c.id === id);
+            if (!card) return;
+            toggleFavorite({
+              id: `card_${card.id}`,
+              title: card.title,
+              category: sec === 'guide' ? 'دليل البث' : sec === 'city' ? 'مدينة مُرادُورا' : 'شخصيات المدينة'
+            });
+          });
         });
 
         document.querySelectorAll('.del-card-btn').forEach((btn) => {
@@ -1507,6 +2268,7 @@
         saveScheduleData();
         renderSchedule();
         renderAdminScheduleList();
+        broadcastSyncEvent('schedule_update', scheduleData);
         document.getElementById('admin-sched-title').value = '';
         document.getElementById('admin-sched-desc').value = '';
         showToast('✅ تم حفظ الخانة وتوقيتها في جدول البث');
@@ -1569,6 +2331,61 @@
           renderTickerRequests();
         }
       }
+
+      const sbUrlInp = document.getElementById('admin-sb-url');
+      const sbKeyInp = document.getElementById('admin-sb-key');
+      if (sbUrlInp && MOURADORA_SYNC_CONFIG.supabaseUrl) sbUrlInp.value = MOURADORA_SYNC_CONFIG.supabaseUrl;
+      if (sbKeyInp && MOURADORA_SYNC_CONFIG.supabaseAnonKey) sbKeyInp.value = MOURADORA_SYNC_CONFIG.supabaseAnonKey;
+
+      document.getElementById('admin-save-sb-btn')?.addEventListener('click', () => {
+        const u = (sbUrlInp?.value || '').trim();
+        const k = (sbKeyInp?.value || '').trim();
+        if (!u || !k) {
+          showToast('أدخل رابط المشروع والمفتاح العام أولاً');
+          return;
+        }
+        MOURADORA_SYNC_CONFIG.supabaseUrl = u;
+        MOURADORA_SYNC_CONFIG.supabaseAnonKey = k;
+        MOURADORA_SYNC_CONFIG.enabled = true;
+        try {
+          localStorage.setItem(SYNC_OVERRIDE_KEY, JSON.stringify({ supabaseUrl: u, supabaseAnonKey: k, enabled: true }));
+        } catch (e) {}
+        initRealtimeSync();
+        showToast('☁️ تم حفظ وتفعيل ربط Supabase!');
+      });
+
+      document.getElementById('admin-clear-sb-btn')?.addEventListener('click', () => {
+        MOURADORA_SYNC_CONFIG.enabled = false;
+        try {
+          localStorage.removeItem(SYNC_OVERRIDE_KEY);
+        } catch (e) {}
+        if (syncSocket) {
+          try { syncSocket.close(); } catch (e) {}
+          syncSocket = null;
+        }
+        ensureSyncBadge();
+        if (syncStatusEl) {
+          syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-200 font-bold';
+          syncStatusEl.textContent = '○ وضع محلي (بانتظار الربط)';
+        }
+        showToast('تم إيقاف المزامنة السحابية والعودة للوضع المحلي');
+      });
+
+      document.getElementById('admin-copy-share-link-btn')?.addEventListener('click', async () => {
+        const u = (MOURADORA_SYNC_CONFIG.supabaseUrl || sbUrlInp?.value || '').trim();
+        const k = (MOURADORA_SYNC_CONFIG.supabaseAnonKey || sbKeyInp?.value || '').trim();
+        if (!u || !k) {
+          showToast('أدخل رابط Supabase والمفتاح العام واحفظ الربط أولاً');
+          return;
+        }
+        const shareUrl = `${window.location.origin}${window.location.pathname}?sb_url=${encodeURIComponent(u)}&sb_key=${encodeURIComponent(k)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('🔗 تم نسخ رابط المشاركة الجاهز! أرسله لأي جهاز آخر');
+        } catch (e) {
+          window.prompt('انسخ رابط المشاركة التالي:', shareUrl);
+        }
+      });
 
       updateAdminUI();
 
@@ -1665,10 +2482,12 @@
         showToast('🔑 تم تحديث رمز مرور المالك بنجاح!');
       });
 
-      function renderTicker() {
-        tickerTrack.innerHTML = tickerMessages
-          .map((msg) => `<span class="inline-flex items-center gap-2">${msg}<span class="theme-accent-text mx-4">❖</span></span>`)
+function renderTicker() {
+        if (!tickerTrack) return;
+        const chunk = tickerMessages
+          .map((msg) => `<span class="inline-flex items-center gap-2 shrink-0">${msg}<span class="theme-accent-text mx-4">❖</span></span>`)
           .join('');
+        tickerTrack.innerHTML = chunk + chunk;
       }
 
       document.getElementById('ticker-form').addEventListener('submit', (e) => {
@@ -1680,6 +2499,7 @@
         pendingTickerRequests.unshift({ id: Date.now(), name, msg, time });
         saveTickerRequests();
         renderTickerRequests();
+        broadcastSyncEvent('ticker_request', { id: pendingTickerRequests[0].id, name, msg, time });
         document.getElementById('ticker-msg-input').value = '';
         showToast('📨 تم إرسال طلبك للمالك! سيُنشر على الشريط بعد الموافقة.');
       });
@@ -1704,7 +2524,11 @@
         chatFeed.scrollTop = chatFeed.scrollHeight;
       }
 
-      simulatedChatPool.slice(0, 3).forEach((m) => appendChatMessage(m.name, m.msg, m.avatar));
+      if (chatHistory.length > 0) {
+        renderChatHistory();
+      } else {
+        simulatedChatPool.slice(0, 3).forEach((m) => appendChatMessage(m.name, m.msg, m.avatar));
+      }
       setInterval(() => {
         const pick = simulatedChatPool[Math.floor(Math.random() * simulatedChatPool.length)];
         appendChatMessage(pick.name, pick.msg, pick.avatar);
@@ -1716,7 +2540,12 @@
         const msg = document.getElementById('chat-msg-input').value.trim();
         if (!msg) return;
         const myAvatar = document.body.classList.contains('theme-girls') ? '🌸' : '⚡';
+        const newMsg = { id: Date.now(), name, msg, avatar: myAvatar, senderId: FOLLOWER_CLIENT_ID };
+        chatHistory.push(newMsg);
+        saveChatHistory();
         appendChatMessage(name, msg, myAvatar, true);
+        broadcastSyncEvent('chat_message', newMsg);
+        trackMessage();
         document.getElementById('chat-msg-input').value = '';
       });
 
@@ -1801,6 +2630,10 @@
             if (!item) return;
             item.voted = !item.voted;
             item.votes += item.voted ? 1 : -1;
+            if (item.voted) trackVote();
+            try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+            saveRemoteState('suggestions_data', suggestions);
+            broadcastSyncEvent('suggestions_update', suggestions);
             renderSuggestions();
             if (item.voted) showToast(`👍 تم التصويت لـ "${item.title}"`);
           });
@@ -1813,6 +2646,10 @@
         const type = document.getElementById('suggest-type-select').value;
         if (!title) return;
         suggestions.push({ id: Date.now(), title, type, votes: 1, voted: true });
+        trackVote();
+        try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+        saveRemoteState('suggestions_data', suggestions);
+        broadcastSyncEvent('suggestions_update', suggestions);
         document.getElementById('suggest-title-input').value = '';
         renderSuggestions();
         showToast('🚀 تم إضافة اقتراحك إلى قائمة مُرادُورا!');
@@ -1835,11 +2672,135 @@
       renderWorldDescriptions();
       renderSectionCards();
       renderTickerRequests();
+      renderUserUI();
       applyUiLabels();
       resizeCanvas();
       animateBroadcastCanvas();
+      initRealtimeSync();
       loadVideoAtIndex(0);
     });
   </script>
+
+  <!-- صندوق ربط Supabase السريع والمباشر -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+    <div id="custom-sb-connect-box" class="p-4 sm:p-5 rounded-2xl theme-surface-deep border-2 theme-accent-border space-y-3 shadow-xl">
+      <div class="flex items-center justify-between gap-2">
+        <h4 class="text-sm font-black theme-accent-text">☁️ ربط مُرادُورا بـ Supabase (زر الربط السريع)</h4>
+        <span id="custom-sb-status" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">غير مربوط</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        <input
+          id="custom-sb-url"
+          type="url"
+          placeholder="Project URL (https://xxxx.supabase.co)"
+          class="w-full px-3 py-2.5 rounded-xl bg-black/40 border theme-accent-border text-xs text-white outline-none text-left"
+          dir="ltr"
+        />
+        <input
+          id="custom-sb-key"
+          type="password"
+          placeholder="anon / publishable key"
+          class="w-full px-3 py-2.5 rounded-xl bg-black/40 border theme-accent-border text-xs text-white outline-none text-left"
+          dir="ltr"
+        />
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button
+          id="custom-sb-connect-btn"
+          type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl theme-accent-btn text-xs sm:text-sm font-black transition active:scale-95"
+        >
+          🔗 حفظ وتفعيل الربط الآن
+        </button>
+        <button
+          id="custom-sb-copy-link-btn"
+          type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl theme-soft-bg border text-xs font-black theme-accent-text transition active:scale-95"
+        >
+          📋 نسخ رابط المشاركة الجاهز للأجهزة
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlInp = document.getElementById('custom-sb-url');
+      const keyInp = document.getElementById('custom-sb-key');
+      const statusEl = document.getElementById('custom-sb-status');
+      const connectBtn = document.getElementById('custom-sb-connect-btn');
+      const copyBtn = document.getElementById('custom-sb-copy-link-btn');
+      const STORAGE_KEY = 'mouradora_supabase_override_v1';
+
+      function updateStatus(isLinked) {
+        if (!statusEl) return;
+        if (isLinked) {
+          statusEl.textContent = 'متصل ✓';
+          statusEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        } else {
+          statusEl.textContent = 'غير مربوط';
+          statusEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        }
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qUrl = params.get('sb_url');
+        const qKey = params.get('sb_key');
+        if (qUrl && qKey) {
+          if (urlInp) urlInp.value = qUrl.trim();
+          if (keyInp) keyInp.value = qKey.trim();
+          updateStatus(true);
+        } else {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved && saved.supabaseUrl && saved.supabaseAnonKey) {
+            if (urlInp) urlInp.value = saved.supabaseUrl;
+            if (keyInp) keyInp.value = saved.supabaseAnonKey;
+            updateStatus(Boolean(saved.enabled));
+          }
+        }
+      } catch (e) {}
+
+      connectBtn?.addEventListener('click', () => {
+        const u = (urlInp?.value || '').trim();
+        const k = (keyInp?.value || '').trim();
+        if (!u || !k) {
+          alert('أدخل Project URL والمفتاح العام (anon / publishable key) أولًا.');
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            supabaseUrl: u,
+            supabaseAnonKey: k,
+            enabled: true
+          }));
+        } catch (e) {}
+        updateStatus(true);
+        const base = window.location.origin + window.location.pathname;
+        window.location.href = `${base}?sb_url=${encodeURIComponent(u)}&sb_key=${encodeURIComponent(k)}`;
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const u = (urlInp?.value || '').trim();
+        const k = (keyInp?.value || '').trim();
+        if (!u || !k) {
+          alert('احفظ بيانات الربط أولًا قبل نسخ الرابط.');
+          return;
+        }
+        const base = window.location.origin + window.location.pathname;
+        const shareUrl = `${base}?sb_url=${encodeURIComponent(u)}&sb_key=${encodeURIComponent(k)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          alert('تم نسخ رابط المشاركة الجاهز!');
+        } catch (e) {
+          window.prompt('انسخ الرابط التالي:', shareUrl);
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>
