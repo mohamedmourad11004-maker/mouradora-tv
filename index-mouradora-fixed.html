@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُرادُورا | قناة مُرادُورا للأنيميشن المباشر 24/7</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root,
+    body.theme-youth {
+      --bg-body: #0a192f;
+      --bg-surface: #112240;
+      --bg-surface-alt: #172a46;
+      --bg-deep: #06101f;
+      --accent-primary: #fbbf24;
+      --accent-secondary: #d4af37;
+      --accent-glow: rgba(251, 191, 36, 0.35);
+      --accent-soft: rgba(251, 191, 36, 0.14);
+      --accent-border: rgba(251, 191, 36, 0.45);
+      --text-accent: #fcd34d;
+      --text-on-accent: #0a192f;
+      --ticker-from: #06101f;
+      --ticker-via: #112240;
+      --ticker-badge-from: #fbbf24;
+      --ticker-badge-to: #d4af37;
+      --badge-text: #0a192f;
+      --bg-rad-1: rgba(251, 191, 36, 0.12);
+      --bg-rad-2: rgba(212, 175, 55, 0.08);
+    }
+
+    body.theme-girls {
+      --bg-body: #2a1020;
+      --bg-surface: #3b152c;
+      --bg-surface-alt: #4a1c38;
+      --bg-deep: #1c0915;
+      --accent-primary: #ec4899;
+      --accent-secondary: #10b981;
+      --accent-glow: rgba(236, 72, 153, 0.38);
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-border: rgba(236, 72, 153, 0.52);
+      --text-accent: #6ee7b7;
+      --text-on-accent: #ffffff;
+      --ticker-from: #1c0915;
+      --ticker-via: #3b152c;
+      --ticker-badge-from: #ec4899;
+      --ticker-badge-to: #10b981;
+      --badge-text: #ffffff;
+      --bg-rad-1: rgba(236, 72, 153, 0.18);
+      --bg-rad-2: rgba(16, 185, 129, 0.14);
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--bg-rad-1), transparent 38%),
+        radial-gradient(circle at 82% 18%, var(--bg-rad-2), transparent 36%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--accent-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .theme-surface-deep { background-color: var(--bg-deep); }
+    .theme-accent-btn {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: var(--text-on-accent);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .theme-accent-text { color: var(--text-accent); }
+    .theme-accent-border { border-color: var(--accent-border); }
+    .theme-soft-bg {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-secondary); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+
+    .tv-ambient-glow {
+      position: relative;
+      box-shadow: 0 0 55px var(--accent-glow);
+      transition: box-shadow 0.5s ease, border-color 0.4s ease;
+    }
+
+    body.tv-mode-screen main { max-width: 96vw; }
+    body.tv-mode-screen #tv-frame {
+      border-radius: 0.45rem;
+      padding: 6px;
+      background: linear-gradient(145deg, #1b1e24, #0d0f12) !important;
+      border: 1px solid #2b303a !important;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.78), 0 0 65px var(--accent-glow);
+      position: relative;
+    }
+    body.tv-mode-screen #tv-screen-wrapper { border-radius: 0.2rem; border: none; }
+    #screen-ir-bump, #screen-stands { display: none; }
+    body.tv-mode-screen #screen-ir-bump { display: block; }
+    body.tv-mode-screen #screen-stands { display: flex; }
+
+    body.tv-mode-light { background-image: none !important; font-size: 1.06rem; }
+    body.tv-mode-light .glass-panel,
+    body.tv-mode-light header,
+    body.tv-mode-light #tv-frame {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      background: var(--bg-surface) !important;
+    }
+
+    .crt-overlay {
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .crt-active .crt-overlay { opacity: 1; }
+    .crt-active .tv-screen-inner { filter: contrast(1.08) saturate(1.12); }
+
+    @keyframes tickerScrollRTL {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
+    }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      width: max-content;
+      flex-shrink: 0;
+      will-change: transform;
+      animation: tickerScrollRTL 65s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    body.theme-girls .brand-logo-svg {
+      filter: drop-shadow(0 4px 14px rgba(236, 72, 153, 0.45));
+    }
+    body.theme-girls .brand-name-text {
+      background-image: linear-gradient(to left, #34D399, #10B981, #059669) !important;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+    }
+
+    .glass-panel {
+      background: var(--bg-surface);
+      opacity: 0.96;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--accent-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .ticker-shell {
+      background: linear-gradient(to left, var(--ticker-from), var(--ticker-via), var(--ticker-from));
+      border-top: 2px solid var(--accent-primary);
+    }
+    .ticker-badge {
+      background: linear-gradient(to left, var(--ticker-badge-from), var(--ticker-badge-to));
+      color: var(--badge-text);
+    }
+
+    #live-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      contain: layout style paint;
+    }
+
+    body.video-playing-smooth .glass-panel,
+    body.video-playing-smooth header,
+    body.video-playing-smooth .backdrop-blur-md {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    body.video-playing-smooth .animate-ping,
+    body.video-playing-smooth .animate-pulse {
+      animation: none !important;
+    }
+    body.video-playing-smooth .tv-ambient-glow {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65) !important;
+    }
+  </style>
+</head>
+<body class="theme-youth tv-mode-screen antialiased">
+
+  <header class="sticky top-0 z-40 glass-panel border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button
+          id="open-drawer-btn"
+          type="button"
+          aria-label="فتح القائمة الجانبية"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95 shrink-0"
+        >
+          <span class="text-sm leading-none">☰</span>
+          <span class="hidden sm:inline">القائمة</span>
+        </button>
+
+        <a href="#" class="flex items-center gap-2.5 group">
+          <svg id="header-logo-svg" class="brand-logo-svg w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_4px_14px_rgba(212,175,55,0.35)] shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار مُرادُورا">
+            <defs>
+              <linearGradient id="crestGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop id="crest-accent-stop-1" offset="0%" stop-color="#F5D76E" />
+                <stop id="crest-accent-stop-2" offset="50%" stop-color="#D4AF37" />
+                <stop id="crest-accent-stop-3" offset="100%" stop-color="#B8860B" />
+              </linearGradient>
+              <linearGradient id="crestNavy" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+                <stop id="crest-bg-stop-1" offset="0%" stop-color="#132F57" />
+                <stop id="crest-bg-stop-2" offset="100%" stop-color="#0B1F3A" />
+              </linearGradient>
+              <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="1.4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path d="M32 4L54 12V30C54 44.5 44.2 54.8 32 60C19.8 54.8 10 44.5 10 30V12L32 4Z" fill="url(#crestNavy)" stroke="url(#crestGold)" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M32 8.2L50 14.8V29.8C50 41.8 42 50.6 32 55.2C22 50.6 14 41.8 14 29.8V14.8L32 8.2Z" fill="none" stroke="url(#crestGold)" stroke-width="0.9" stroke-opacity="0.55" />
+            <g fill="#081629" stroke="url(#crestGold)" stroke-width="0.7" stroke-opacity="0.45">
+              <rect x="19" y="34" width="4.5" height="10" rx="0.5" />
+              <rect x="24.5" y="29" width="5" height="15" rx="0.5" />
+              <rect x="30" y="25" width="4" height="19" rx="0.5" />
+              <rect x="34.5" y="30" width="5" height="14" rx="0.5" />
+              <rect x="40.5" y="35" width="4.5" height="9" rx="0.5" />
+            </g>
+            <path d="M21 44C21 36.2 25.9 31.5 32 31.5C38.1 31.5 43 36.2 43 44" fill="none" stroke="url(#crestGold)" stroke-width="2" stroke-linecap="round" />
+            <path d="M25.5 44C25.5 38.8 28.4 35.8 32 35.8C35.6 35.8 38.5 38.8 38.5 44" fill="none" stroke="url(#crestGold)" stroke-width="1.2" stroke-opacity="0.8" />
+            <path d="M18 44.5H46" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round" />
+            <g filter="url(#starGlow)">
+              <path d="M32 12L34.2 17.8L40 20L34.2 22.2L32 28L29.8 22.2L24 20L29.8 17.8L32 12Z" fill="url(#crestGold)" />
+              <circle cx="32" cy="20" r="1.4" fill="#FFFFFF" />
+            </g>
+          </svg>
+
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="brand-name-text text-xl sm:text-2xl font-black tracking-wide bg-gradient-to-l from-[#F5D76E] via-[#D4AF37] to-[#F5D76E] bg-clip-text text-transparent">مُرادُورا</span>
+              <span class="brand-name-text hidden sm:inline text-[11px] font-extrabold tracking-widest bg-gradient-to-l from-[#F5D76E] to-[#D4AF37] bg-clip-text text-transparent opacity-90">MOURADORA</span>
+              <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+                بث موحّد 24/7
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-200 font-semibold">قناة مُرادُورا لأفلام ومسلسلات الأنيميشن</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center p-1 rounded-xl theme-surface-deep border theme-accent-border">
+          <button id="theme-youth-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition theme-accent-btn">⚡ شباب</button>
+          <button id="theme-girls-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white">🌸 فتيات</button>
+        </div>
+
+        <select id="tv-mode-select" aria-label="وضع الشاشة" class="px-2.5 py-2 rounded-xl theme-surface-deep border theme-accent-border text-xs font-bold text-white outline-none cursor-pointer">
+          <option value="screen" selected>📺 الشاشة</option>
+          <option value="default">🖥️ عرض ويب عادي</option>
+          <option value="light">⚡ وضع خفيف</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <section class="lg:col-span-8 space-y-4">
+        <div class="relative">
+          <div id="tv-frame" class="tv-ambient-glow rounded-[2rem] p-3 sm:p-4 theme-surface border-2">
+            <div id="tv-screen-wrapper" class="relative w-full aspect-video rounded-[1.35rem] overflow-hidden bg-black border-2 border-black/80 shadow-inner">
+              <div id="tv-screen-inner" class="tv-screen-inner absolute inset-0 overflow-hidden bg-black">
+                <video id="live-video" playsinline webkit-playsinline autoplay muted preload="auto" disablePictureInPicture class="absolute inset-0 w-full h-full object-cover z-0"></video>
+
+                <iframe
+                  id="live-iframe"
+                  class="hidden absolute inset-0 w-full h-full z-0 bg-black border-0"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+
+                <canvas id="broadcast-canvas" class="hidden absolute inset-0 w-full h-full z-[1]"></canvas>
+
+                <div class="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-t from-black/75 via-transparent to-black/45"></div>
+
+                <div class="relative z-10 h-full w-full flex flex-col justify-between p-3 sm:p-5 pb-12 sm:pb-14 pointer-events-none">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-black/55 backdrop-blur-md border border-white/15">
+                      <svg class="brand-logo-svg w-6 h-6 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path id="hud-logo-shield" d="M32 4L54 12V30C54 44.5 44.2 54.8 32 60C19.8 54.8 10 44.5 10 30V12L32 4Z" fill="#0B1F3A" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round" />
+                        <path id="hud-logo-arch" d="M22 43C22 36.5 26.4 32 32 32C37.6 32 42 36.5 42 43" stroke="#F5D76E" stroke-width="2.2" stroke-linecap="round" />
+                        <path id="hud-logo-star" d="M32 13L34.2 18.5L39.5 20.5L34.2 22.5L32 28L29.8 22.5L24.5 20.5L29.8 18.5L32 13Z" fill="#F5D76E" />
+                      </svg>
+                      <div class="leading-none">
+                        <div class="brand-name-text text-xs sm:text-sm font-black tracking-wider bg-gradient-to-l from-[#F5D76E] to-[#D4AF37] bg-clip-text text-transparent">مُرادُورا</div>
+                        <div id="screen-engine-label" class="text-[10px] font-bold theme-accent-text">بث تلفزيوني • HD</div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600/90 text-white text-[11px] font-extrabold shadow-lg">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        <span>مباشر الآن</span>
+                      </div>
+                      <div id="screen-clock" class="hidden sm:block px-2.5 py-1 rounded-full bg-black/55 text-[11px] font-bold text-slate-100 tabular-nums border border-white/10">00:00:00</div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1 pointer-events-none">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-slate-100 drop-shadow">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span id="screen-show-title" class="font-black text-white truncate"></span>
+                        <span id="screen-show-sep" class="hidden text-white/60">•</span>
+                        <span id="screen-show-genre" class="hidden sm:inline theme-accent-text truncate"></span>
+                      </div>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/60 border border-white/15 text-white text-[10px] font-bold shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span>24/7</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="unmute-overlay-btn" type="button" class="absolute top-14 left-4 z-20 px-3 py-1.5 rounded-full bg-black/70 hover:bg-black/90 border theme-accent-border text-xs font-extrabold text-white flex items-center gap-1.5 shadow-lg transition active:scale-95">
+                  <span>🔇</span><span>اضغط لتشغيل الصوت</span>
+                </button>
+
+                <div id="paused-overlay" class="hidden absolute inset-0 z-20 bg-black/55 flex flex-col items-center justify-center gap-3 pointer-events-none">
+                  <div class="w-16 h-16 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white text-2xl">⏸</div>
+                  <span class="text-sm font-bold text-white">تم إيقاف البث مؤقتاً</span>
+                </div>
+
+                <div id="ticker-bar" class="ticker-shell absolute bottom-0 inset-x-0 z-20 h-9 sm:h-10 flex items-center overflow-hidden transition-all duration-300">
+                  <div class="ticker-badge shrink-0 h-full px-3 flex items-center gap-1.5 text-[11px] sm:text-xs font-black shadow-lg z-10">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    <span>شريط مُرادُورا</span>
+                  </div>
+                  <div class="relative flex-1 overflow-hidden h-full flex items-center justify-start" dir="rtl">
+                    <div id="ticker-track" class="ticker-track text-xs sm:text-sm font-bold text-white gap-10"></div>
+                  </div>
+                </div>
+
+                <div id="yt-fallback-banner" class="hidden absolute inset-0 z-30 bg-black/90 flex flex-col items-center justify-center p-5 text-center gap-3">
+                  <div class="text-sm font-black text-white">تعذّر تشغيل تضمين يوتيوب داخل الإطار على هذا الجهاز</div>
+                  <p class="text-xs text-slate-300 max-w-md">بعض المقاطع تمنع التشغيل المضمّن أو يتأخر تحميلها على المتصفحات.</p>
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <a id="yt-watch-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black">فتح في يوتيوب ↗</a>
+                    <button id="yt-retry-embed-btn" type="button" class="px-4 py-2 rounded-xl theme-accent-btn text-xs font-black">إعادة محاولة التضمين</button>
+                  </div>
+                </div>
+
+                <div class="crt-overlay absolute inset-0 z-40"></div>
+              </div>
+            </div>
+            <div id="screen-ir-bump" class="absolute -bottom-[5px] right-10 w-10 h-[5px] bg-[#1e222a] rounded-b-md border-x border-b border-[#2e3440]"></div>
+          </div>
+          <div id="screen-stands" class="justify-between px-12 sm:px-20 -mt-[2px] pointer-events-none">
+            <div class="w-3 h-7 sm:h-9 bg-gradient-to-b from-[#20242c] to-[#0a0c10] rounded-b-sm shadow-lg" style="transform: skewX(16deg);"></div>
+            <div class="w-3 h-7 sm:h-9 bg-gradient-to-b from-[#20242c] to-[#0a0c10] rounded-b-sm shadow-lg" style="transform: skewX(-16deg);"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="play-pause-btn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl theme-surface-deep border theme-accent-border text-xs sm:text-sm font-bold text-white transition active:scale-95">
+              <span id="play-pause-icon">⏸</span>
+              <span id="play-pause-label">إيقاف مؤقت</span>
+            </button>
+            <button id="next-video-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-surface-deep border theme-accent-border text-xs sm:text-sm font-bold text-white transition active:scale-95">
+              <span>⏭</span><span class="hidden sm:inline">التالي</span>
+            </button>
+            <button id="fav-current-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-soft-bg border text-xs sm:text-sm font-bold text-white transition active:scale-95" title="إضافة العرض للمفضلة">
+              <span id="fav-current-icon">🤍</span>
+              <span id="fav-current-label" class="hidden sm:inline">للمفضلة</span>
+            </button>
+            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-surface-deep border theme-accent-border text-xs font-bold text-slate-200">
+              <button id="mute-btn" type="button" aria-label="كتم أو تشغيل الصوت"><span id="mute-icon">🔇</span></button>
+              <input id="volume-slider" type="range" min="0" max="100" value="75" aria-label="مستوى الصوت" class="w-16 sm:w-20 cursor-pointer" style="accent-color: var(--accent-primary);" />
+            </div>
+            <button id="toggle-engine-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-soft-bg border text-xs sm:text-sm font-bold text-white transition active:scale-95">
+              <span id="engine-toggle-icon">🎨</span><span id="engine-toggle-label">بث كرتون مباشر</span>
+            </button>
+            <button id="toggle-ticker-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-soft-bg border text-xs sm:text-sm font-bold text-white transition active:scale-95">
+              <span>📜</span><span id="ticker-toggle-label">إخفاء الشريط</span>
+            </button>
+            <button id="crt-toggle-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-soft-bg border text-xs sm:text-sm font-bold text-white transition active:scale-95">
+              <span>📺</span><span>CRT</span>
+            </button>
+            <button id="fullscreen-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl theme-soft-bg border text-xs sm:text-sm font-bold text-white transition active:scale-95">
+              <span>⛶</span><span class="hidden sm:inline">ملء الشاشة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-black theme-accent-text flex items-center gap-1.5">
+              <span>📩</span>
+              <span>طلب إضافة رسالة على شريط القناة</span>
+            </span>
+            <span class="text-[10px] font-bold text-slate-300 bg-black/30 px-2 py-0.5 rounded-full border border-white/10">تُنشر بعد موافقة المالك</span>
+          </div>
+          <form id="ticker-form" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="ticker-name-input" type="text" maxlength="18" placeholder="اسمك (مثال: أحمد)" class="sm:w-36 px-3.5 py-2.5 rounded-xl theme-surface-deep border theme-accent-border outline-none text-sm text-white placeholder-slate-400" />
+            <input id="ticker-msg-input" type="text" maxlength="90" placeholder="اكتب رسالتك لإرسال طلب نشر على شريط مُرادُورا..." class="flex-1 px-3.5 py-2.5 rounded-xl theme-surface-deep border theme-accent-border outline-none text-sm text-white placeholder-slate-400" />
+            <button type="submit" class="shrink-0 px-5 py-2.5 rounded-xl theme-accent-btn text-sm font-black transition active:scale-95">
+              <span>إرسال طلب للمالك 📨</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="droob-mouradora-section" class="glass-panel rounded-[1.75rem] p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black theme-accent-text flex items-center gap-2">
+              <span>🛤️</span>
+              <span>دروب مُرادُورا</span>
+            </h3>
+            <span class="text-[11px] font-bold text-slate-300">مسارات ومغامرات القناة</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="group relative rounded-2xl overflow-hidden theme-surface-deep border theme-accent-border transition hover:-translate-y-1 shadow-lg">
+              <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/SpongeBob_SquarePants_character.svg/400px-SpongeBob_SquarePants_character.svg.png" onerror="this.onerror=null;this.src='https://placehold.co/320x240/fbbf24/0a192f?text=SpongeBob';" alt="سبونج بوب" class="w-full h-28 sm:h-32 object-contain p-2 bg-gradient-to-b from-amber-400/20 to-transparent group-hover:scale-105 transition duration-300" />
+              <div class="p-2 text-center border-t border-white/10">
+                <div class="text-xs font-black text-white">درب قاع الهامور</div>
+                <div class="text-[10px] theme-accent-text font-bold">سبونج بوب • كوميديا</div>
+              </div>
+            </div>
+            <div class="group relative rounded-2xl overflow-hidden theme-surface-deep border theme-accent-border transition hover:-translate-y-1 shadow-lg">
+              <img src="https://upload.wikimedia.org/wikipedia/en/5/5f/TomandJerryTitleCardc.jpg" onerror="this.onerror=null;this.src='https://placehold.co/320x240/38bdf8/0a192f?text=Tom+%26+Jerry';" alt="توم وجيري" class="w-full h-28 sm:h-32 object-cover group-hover:scale-105 transition duration-300" />
+              <div class="p-2 text-center border-t border-white/10">
+                <div class="text-xs font-black text-white">درب المطاردات</div>
+                <div class="text-[10px] theme-accent-text font-bold">توم وجيري • مرح</div>
+              </div>
+            </div>
+            <div class="group relative rounded-2xl overflow-hidden theme-surface-deep border theme-accent-border transition hover:-translate-y-1 shadow-lg">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Batman_logo.svg/500px-Batman_logo.svg.png" onerror="this.onerror=null;this.src='https://placehold.co/320x240/0f172a/fbbf24?text=Batman';" alt="باتمان" class="w-full h-28 sm:h-32 object-contain p-3 bg-gradient-to-b from-slate-800 to-black group-hover:scale-105 transition duration-300" />
+              <div class="p-2 text-center border-t border-white/10">
+                <div class="text-xs font-black text-white">درب الظلال</div>
+                <div class="text-[10px] theme-accent-text font-bold">باتمان • تشويق</div>
+              </div>
+            </div>
+            <div class="group relative rounded-2xl overflow-hidden theme-surface-deep border theme-accent-border transition hover:-translate-y-1 shadow-lg">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Spider-Man_emblem.svg/400px-Spider-Man_emblem.svg.png" onerror="this.onerror=null;this.src='https://placehold.co/320x240/e11d48/ffffff?text=Spider-Man';" alt="سبايدر مان" class="w-full h-28 sm:h-32 object-contain p-3 bg-gradient-to-b from-rose-600/30 to-slate-900 group-hover:scale-105 transition duration-300" />
+              <div class="p-2 text-center border-t border-white/10">
+                <div class="text-xs font-black text-white">درب الأبطال</div>
+                <div class="text-[10px] theme-accent-text font-bold">سبايدر مان • مغامرة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-4 glass-panel rounded-[1.75rem] flex flex-col h-[540px] lg:h-[610px] overflow-hidden">
+        <div class="p-4 border-b theme-accent-border flex items-center justify-between theme-surface-deep">
+          <div>
+            <h3 class="text-base font-extrabold text-white">💬 غرفة الدردشة</h3>
+            <p class="text-[11px] text-slate-300">شارك رأيك مع أصدقاء مُرادُورا</p>
+          </div>
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full theme-soft-bg border text-xs font-bold tabular-nums theme-accent-text">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="chat-online-count">1,428</span>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+        <div class="px-3 pt-2 flex items-center gap-1.5 border-t theme-accent-border theme-surface-deep overflow-x-auto">
+          <span class="text-[11px] text-slate-400 ml-1 shrink-0">سريع:</span>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg hover:bg-white/10 text-base">🔥</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg hover:bg-white/10 text-base">😍</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg hover:bg-white/10 text-base">😂</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg hover:bg-white/10 text-base">✨</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg hover:bg-white/10 text-base">🍿</button>
+          <button type="button" class="emoji-btn px-2 py-1 rounded-lg hover:bg-white/10 text-base">❤️</button>
+        </div>
+
+        <form id="chat-form" class="p-3 theme-surface-deep space-y-2">
+          <input id="chat-name-input" type="text" maxlength="20" placeholder="اسم العرض الخاص بك..." class="w-full px-3 py-1.5 rounded-xl bg-black/30 border theme-accent-border outline-none text-xs text-white placeholder-slate-400" />
+          <div class="flex gap-2">
+            <input id="chat-msg-input" type="text" maxlength="160" placeholder="اكتب رسالتك هنا..." class="flex-1 px-3 py-2 rounded-xl bg-black/30 border theme-accent-border outline-none text-sm text-white placeholder-slate-400" />
+            <button type="submit" class="px-4 py-2 rounded-xl theme-accent-btn font-black text-sm transition active:scale-95">إرسال</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-7 glass-panel rounded-[1.75rem] p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-white">📅 جدول البث اليومي</h3>
+            <p class="text-xs text-slate-300 mt-0.5">اضغط على أي عمل لعرض التفاصيل أو تفعيل التذكير</p>
+          </div>
+          <div class="flex p-1 rounded-xl theme-surface-deep border theme-accent-border">
+            <button id="tab-today" type="button" class="px-4 py-1.5 rounded-lg theme-accent-btn text-xs font-black transition">اليوم</button>
+            <button id="tab-tomorrow" type="button" class="px-4 py-1.5 rounded-lg text-slate-300 hover:text-white text-xs font-bold transition">غداً</button>
+          </div>
+        </div>
+        <div id="schedule-list" class="space-y-3"></div>
+      </section>
+
+      <section class="lg:col-span-5 glass-panel rounded-[1.75rem] p-5 sm:p-6 space-y-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-white">🍿 اقترح أنمي أو فيلم</h3>
+          <p class="text-xs text-slate-300 mt-0.5">صوّت للأعمال المفضلة لتُعرض على مُرادُورا</p>
+        </div>
+        <form id="suggest-form" class="space-y-2.5">
+          <div class="flex gap-2">
+            <input id="suggest-title-input" type="text" maxlength="45" placeholder="اسم الفيلم أو المسلسل..." class="flex-1 px-3.5 py-2.5 rounded-xl theme-surface-deep border theme-accent-border outline-none text-sm text-white placeholder-slate-400" />
+            <select id="suggest-type-select" class="px-3 py-2.5 rounded-xl theme-surface-deep border theme-accent-border outline-none text-xs font-bold text-white">
+              <option value="مسلسل">مسلسل</option>
+              <option value="فيلم">فيلم</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl theme-accent-btn font-black text-sm transition active:scale-95">إضافة الاقتراح 🚀</button>
+        </form>
+        <div class="space-y-2.5 pt-2 border-t theme-accent-border">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+            <span>الأكثر طلباً</span><span>التصويت</span>
+          </div>
+          <div id="suggestions-list" class="space-y-2.5 max-h-[300px] overflow-y-auto pl-1"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mt-10 border-t theme-accent-border theme-surface-deep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+      <div class="flex items-center gap-2">
+        <span class="font-black theme-accent-text tracking-wider">مُرادُورا</span>
+        <span>•</span>
+        <span>جميع الحقوق محفوظة © 2026 قناة مُرادُورا للأنيميشن</span>
+      </div>
+      <div class="flex items-center gap-3 font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">● بث 24/7</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm transition-opacity"></div>
+
+  <aside id="right-drawer" class="fixed top-0 right-0 z-50 h-full w-96 max-w-[92vw] theme-surface border-l-2 theme-accent-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col overflow-hidden">
+    <div class="p-4 border-b theme-accent-border theme-surface-deep flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🌟</span>
+        <h3 class="text-base font-black theme-accent-text">قائمة مدينة مُرادُورا</h3>
+      </div>
+      <button id="close-drawer-btn" type="button" class="px-2.5 py-1 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white font-bold transition">✕</button>
+    </div>
+
+    <div id="drawer-auth-banner" class="p-3 border-b theme-accent-border bg-black/25 shrink-0 space-y-2">
+      <div id="drawer-guest-actions" class="space-y-2">
+        <button id="drawer-open-account-btn" type="button" class="w-full py-2.5 px-3 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+          <span>👤</span><span id="drawer-auth-btn-label">تسجيل الدخول / إنشاء حساب</span>
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="drawer-quick-google-btn" type="button" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-black text-white transition active:scale-95 flex items-center justify-center gap-1">
+            <span>🌐</span><span>دخول Google</span>
+          </button>
+          <button id="drawer-quick-guest-btn" type="button" class="py-1.5 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[10px] font-black text-amber-200 transition active:scale-95 flex items-center justify-center gap-1">
+            <span>⚡</span><span>دخول كضيف</span>
+          </button>
+        </div>
+        <div class="text-[10px] text-slate-300 leading-relaxed bg-black/30 rounded-lg px-2.5 py-1.5 border border-white/10">
+          <span class="font-black theme-accent-text">✨ مزايا التسجيل:</span>
+          إحصائيات مشاهدات • مفضلة خاصة • تذكيرات البث • مزامنة الأجهزة
+        </div>
+      </div>
+
+      <div id="drawer-user-summary" class="hidden items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full theme-soft-bg border flex items-center justify-center text-base shrink-0">👤</div>
+          <div class="min-w-0 leading-tight">
+            <div id="drawer-user-name" class="text-xs font-black text-white truncate">مستخدم</div>
+            <div id="drawer-user-email" class="text-[10px] theme-accent-text truncate">user@example.com</div>
+          </div>
+        </div>
+        <button id="drawer-goto-profile-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg theme-soft-bg border text-[11px] font-black theme-accent-text hover:brightness-110 transition">حسابي 📊</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-5 gap-1 p-2 border-b theme-accent-border theme-surface-deep shrink-0">
+      <button type="button" data-drawer-tab="guide" class="drawer-tab-btn py-2 px-1 rounded-xl theme-accent-btn text-[10px] font-black transition text-center">📺 دليل البث</button>
+      <button type="button" data-drawer-tab="city" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">🏙️ المدينة</button>
+      <button type="button" data-drawer-tab="characters" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">🦸 الشخصيات</button>
+      <button type="button" data-drawer-tab="account" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">👤 حسابي</button>
+      <button type="button" data-drawer-tab="owner" class="drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center">🛡️ المالك</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div id="drawer-tab-guide" class="drawer-tab-content space-y-3">
+        <div class="p-3 rounded-2xl theme-surface-deep border theme-accent-border">
+          <h4 class="text-sm font-black theme-accent-text mb-1">📺 دليل البث</h4>
+          <p class="text-xs text-slate-300">مواعيد البث والبطاقات التعريفية لدليل قناة مُرادُورا.</p>
+        </div>
+        <div id="drawer-guide-cards" class="space-y-3"></div>
+      </div>
+
+      <div id="drawer-tab-city" class="drawer-tab-content hidden space-y-3">
+        <div class="p-3 rounded-2xl theme-surface-deep border theme-accent-border space-y-1.5">
+          <h4 class="text-sm font-black theme-accent-text">🏙️ عالم مدينة مُرادُورا</h4>
+          <p id="city-world-summary-display" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+        <div id="drawer-city-cards" class="space-y-3"></div>
+      </div>
+
+      <div id="drawer-tab-characters" class="drawer-tab-content hidden space-y-3">
+        <div class="p-3 rounded-2xl theme-surface-deep border theme-accent-border space-y-1.5">
+          <h4 class="text-sm font-black theme-accent-text">🦸 شخصيات المدينة</h4>
+          <p id="characters-world-summary-display" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+        <div id="drawer-characters-cards" class="space-y-3"></div>
+      </div>
+
+      <div id="drawer-tab-account" class="drawer-tab-content hidden space-y-4">
+        <div id="user-login-screen" class="p-4 rounded-2xl theme-surface-deep border theme-accent-border space-y-3">
+          <div class="text-center space-y-1">
+            <div class="text-3xl">✨</div>
+            <div class="text-sm font-black text-white">تسجيل الدخول إلى مُرادُورا</div>
+            <div class="text-[11px] text-slate-300">اختر طريقتك المفضلة لحفظ إحصائياتك ومفضلتك</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="quick-google-login-btn" type="button" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-black text-white transition active:scale-95 flex items-center justify-center gap-1.5"><span>🌐</span><span>حساب Google</span></button>
+            <button id="quick-guest-login-btn" type="button" class="py-2 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[11px] font-black text-amber-200 transition active:scale-95 flex items-center justify-center gap-1.5"><span>⚡</span><span>دخول كضيف</span></button>
+          </div>
+          <div class="flex items-center gap-2 text-[10px] text-slate-400">
+            <div class="flex-1 h-px bg-white/10"></div><span>أو بالبريد الإلكتروني</span><div class="flex-1 h-px bg-white/10"></div>
+          </div>
+          <form id="user-login-form" class="space-y-2.5">
+            <input id="user-name-input" type="text" maxlength="24" placeholder="اسمك (مثال: أحمد)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            <input id="user-email-input" type="email" required placeholder="البريد الإلكتروني (example@mail.com)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none text-left" dir="ltr" />
+            <button type="submit" class="w-full py-2.5 rounded-xl theme-accent-btn font-black text-xs sm:text-sm transition active:scale-95">دخول وحفظ مزاياي ✨</button>
+          </form>
+          <p id="user-login-error" class="hidden text-center text-xs text-rose-400 font-bold">يرجى إدخال بريد إلكتروني صحيح!</p>
+        </div>
+
+        <div id="user-dashboard" class="hidden space-y-3.5">
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="profile-display-name" class="text-sm font-black text-white truncate">أهلاً بك</div>
+              <div id="profile-display-email" class="text-[11px] theme-accent-text truncate" dir="ltr"></div>
+            </div>
+            <button id="user-logout-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-[11px] font-bold hover:bg-rose-500/30 transition">خروج</button>
+          </div>
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">📊 إحصائيات مشاهداتك</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-views-count" class="text-lg font-black theme-accent-text tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">عروض شاهدتها</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-minutes-count" class="text-lg font-black text-emerald-300 tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">دقائق مشاهدة</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-messages-count" class="text-lg font-black text-sky-300 tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">رسائل دردشة</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/10 text-center">
+                <div id="stat-votes-count" class="text-lg font-black text-rose-300 tabular-nums">0</div>
+                <div class="text-[10px] text-slate-300 font-bold">تصويتاتك</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black theme-accent-text">❤️ المحتوى المفضل لديك</h4>
+              <span id="user-favorites-count" class="px-2 py-0.5 rounded-full theme-soft-bg border text-[10px] font-black theme-accent-text">0</span>
+            </div>
+            <div id="user-favorites-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+          </div>
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">🔗 ربط الأجهزة والمزامنة المشتركة</h4>
+            <p class="text-[11px] text-slate-300 leading-relaxed">الصق رابط المشاركة الجاهز من المالك لتفعيل البث والدردشة المشتركة على هذا الجهاز تلقائياً:</p>
+            <input id="user-sync-link-input" type="url" placeholder="https://...?sb_url=...&sb_key=..." class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none text-left" dir="ltr" />
+            <button id="user-apply-sync-link-btn" type="button" class="w-full py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">تفعيل رابط ربط الأجهزة 🔗</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="drawer-tab-owner" class="drawer-tab-content hidden space-y-4">
+        <div id="admin-lock-screen" class="p-4 rounded-2xl theme-surface-deep border theme-accent-border space-y-3">
+          <div class="text-center space-y-1">
+            <div class="text-3xl">🔒</div>
+            <div class="text-sm font-black text-white">أدخل رمز مرور المالك</div>
+            <div class="text-[11px] text-slate-300">مخصّصة لمالك تطبيق مُرادُورا فقط</div>
+          </div>
+          <form id="admin-login-form" class="space-y-2.5">
+            <input id="admin-pin-input" type="password" placeholder="رمز المرور" class="w-full px-4 py-2.5 rounded-xl bg-black/30 border theme-accent-border text-sm text-white text-center outline-none" />
+            <button type="submit" class="w-full py-2.5 rounded-xl theme-accent-btn font-black text-sm transition active:scale-95">دخول المالك 🔓</button>
+          </form>
+          <p id="admin-login-error" class="hidden text-center text-xs text-rose-400 font-bold">رمز المرور غير صحيح!</p>
+        </div>
+
+        <div id="admin-dashboard" class="hidden space-y-3.5">
+          <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-200 flex items-center justify-between gap-2">
+            <span>✅ وضع المالك نشط</span>
+            <button id="admin-logout-btn" type="button" class="px-2.5 py-1 rounded-lg bg-black/40 border border-white/15 text-[11px] font-bold text-slate-200 hover:text-white transition">قفل 🔒</button>
+          </div>
+
+          <div id="custom-sb-connect-box" class="p-3.5 rounded-2xl theme-surface-deep border-2 theme-accent-border space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black theme-accent-text">☁️ ربط مُرادُورا بـ Supabase</h4>
+              <span id="custom-sb-status" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">غير مربوط</span>
+            </div>
+            <input id="custom-sb-url" type="url" placeholder="Project URL (https://xxxx.supabase.co)" class="w-full px-3 py-2 rounded-xl bg-black/40 border theme-accent-border text-xs text-white outline-none text-left" dir="ltr" />
+            <input id="custom-sb-key" type="password" placeholder="anon / publishable key" class="w-full px-3 py-2 rounded-xl bg-black/40 border theme-accent-border text-xs text-white outline-none text-left" dir="ltr" />
+            <button id="custom-sb-connect-btn" type="button" class="w-full py-2 px-3 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">🔗 حفظ وتفعيل الربط الآن</button>
+            <button id="custom-sb-copy-link-btn" type="button" class="w-full py-2 px-3 rounded-xl theme-soft-bg border text-xs font-black theme-accent-text transition active:scale-95">📋 نسخ رابط المشاركة الجاهز للأجهزة</button>
+            <button id="custom-sb-copy-sql-btn" type="button" class="w-full py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-slate-200 transition active:scale-95">🗄️ نسخ SQL إنشاء جدول وStorage لـ Supabase</button>
+          </div>
+
+          <button id="open-labels-editor-btn" type="button" class="w-full py-2.5 px-3 rounded-2xl theme-accent-btn text-xs font-black transition active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+            <span>🏷️</span><span>تعديل المسميات والرموز في التطبيق</span>
+          </button>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">🎬 إضافة فيديو للبث</h4>
+            <input id="admin-vid-title" type="text" placeholder="عنوان الفيلم أو الحلقة" class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            <input id="admin-vid-url" type="url" placeholder="رابط (.mp4 / .m3u8) أو يوتيوب أو Google Drive" class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            <button id="admin-add-video-btn" type="button" class="w-full py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">تشغيل الرابط الآن ▶️</button>
+            <label for="admin-vid-file" class="block text-[11px] font-bold text-slate-200">📁 أو ارفع ملف فيديو من جهازك:</label>
+            <input id="admin-vid-file" type="file" accept="video/*" class="block w-full text-[11px] text-slate-300 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-black file:bg-amber-400 file:text-slate-950 cursor-pointer" />
+            <button id="admin-clear-playlist-btn" type="button" class="w-full py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-[11px] font-bold">مسح قائمة التشغيل الحالية</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black theme-accent-text flex items-center gap-1.5"><span>📨</span><span>طلبات رسائل شريط القناة</span></h4>
+              <span id="pending-ticker-count" class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-black">0 معلق</span>
+            </div>
+            <div id="admin-ticker-requests-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            <div class="flex gap-2 pt-1">
+              <input id="admin-ticker-input" type="text" placeholder="نشر إعلان مباشر على الشريط..." class="flex-1 px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+              <button id="admin-send-ticker-btn" type="button" class="px-3 py-2 rounded-xl theme-accent-btn text-xs font-black">نشر</button>
+            </div>
+            <button id="admin-clear-ticker-btn" type="button" class="w-full py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-[11px] font-bold">إعادة ضبط رسائل الشريط</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">📅 تعديل وإضافة خانات وتوقيتات جدول البث</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="admin-sched-day" class="px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs font-bold text-white outline-none">
+                <option value="today">اليوم</option><option value="tomorrow">غداً</option>
+              </select>
+              <input id="admin-sched-time" type="text" placeholder="التوقيت (مثال: 04:00 م)" class="px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="admin-sched-icon" type="text" maxlength="4" value="🎬" placeholder="أيقونة" class="px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white text-center outline-none" />
+              <input id="admin-sched-title" type="text" placeholder="اسم البرنامج أو الفيلم" class="col-span-2 px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="admin-sched-ep" type="text" placeholder="الحلقة / الفئة" class="px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+              <select id="admin-sched-status" class="px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs font-bold text-white outline-none">
+                <option value="now">يُعرض الآن</option><option value="soon" selected>قريباً</option><option value="rerun">إعادة</option>
+              </select>
+            </div>
+            <input id="admin-sched-desc" type="text" placeholder="وصف مختصر للحلقة أو الفيلم..." class="w-full px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            <button id="admin-save-sched-btn" type="button" class="w-full py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">حفظ في جدول البث ✨</button>
+            <div id="admin-sched-items-list" class="space-y-1.5 max-h-40 overflow-y-auto pt-1"></div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">✍️ وصف عالم مدينة مُرادُورا وشخصياتها</h4>
+            <label class="block text-[11px] font-bold text-slate-300">وصف عالم مدينة مُرادُورا:</label>
+            <textarea id="admin-city-desc-input" rows="2" class="w-full px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none resize-none"></textarea>
+            <label class="block text-[11px] font-bold text-slate-300">وصف شخصيات المدينة:</label>
+            <textarea id="admin-chars-desc-input" rows="2" class="w-full px-2.5 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none resize-none"></textarea>
+            <button id="admin-save-world-desc-btn" type="button" class="w-full py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">حفظ أوصاف المدينة والشخصيات</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">🖼️ إضافة صورة وبطاقة من الأستوديو لقسم</h4>
+            <select id="admin-card-section" class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs font-bold text-white outline-none">
+              <option value="guide">📺 دليل البث</option><option value="city">🏙️ عالم مدينة مُرادُورا</option><option value="characters">🦸 شخصيات المدينة</option>
+            </select>
+            <input id="admin-card-title" type="text" placeholder="عنوان البطاقة أو اسم الشخصية" class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+            <textarea id="admin-card-desc" rows="2" placeholder="وصف تعريفي يظهر على البطاقة..." class="w-full px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none resize-none"></textarea>
+            <label for="admin-card-image" class="block text-[11px] font-bold text-slate-200">📁 اختر صورة من الأستوديو:</label>
+            <input id="admin-card-image" type="file" accept="image/*" class="block w-full text-[11px] text-slate-300 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-black file:bg-amber-400 file:text-slate-950 hover:file:brightness-110 cursor-pointer" />
+            <button id="admin-add-card-btn" type="button" class="w-full py-2 rounded-xl theme-accent-btn text-xs font-black transition active:scale-95">نشر البطاقة في القسم ✨</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl theme-surface-deep border theme-accent-border space-y-2.5">
+            <h4 class="text-xs font-black theme-accent-text">🔑 إدارة الدردشة ورمز المرور</h4>
+            <button id="admin-clear-chat-btn" type="button" class="w-full py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-bold">مسح رسائل الدردشة</button>
+            <div class="flex gap-2">
+              <input id="admin-new-pin" type="password" placeholder="رمز مرور جديد (4+ أرقام)" class="flex-1 px-3 py-2 rounded-xl bg-black/30 border theme-accent-border text-xs text-white outline-none" />
+              <button id="admin-save-pin-btn" type="button" class="px-3 py-2 rounded-xl theme-accent-btn text-xs font-black">تحديث</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2 theme-soft-bg theme-accent-text border">يُعرض الآن</span>
+          <h4 id="modal-title" class="text-xl font-black text-white"></h4>
+          <p id="modal-meta" class="text-xs text-slate-300 mt-1"></p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="إغلاق النافذة" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+      <p id="modal-desc" class="text-sm text-slate-200 leading-relaxed"></p>
+      <div class="flex items-center gap-2 pt-2">
+        <button id="modal-remind-btn" type="button" class="flex-1 py-2.5 rounded-xl theme-accent-btn font-black text-sm transition active:scale-95">🔔 تذكيري قبل العرض</button>
+        <button id="modal-close-secondary" type="button" class="px-4 py-2.5 rounded-xl theme-surface-deep border theme-accent-border text-sm font-bold text-white">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="labels-editor-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border-2 theme-accent-border">
+      <div class="p-4 border-b theme-accent-border theme-surface-deep flex items-center justify-between gap-2">
+        <div>
+          <h4 class="text-base font-black theme-accent-text">🏷️ تعديل جميع الكلمات والمسميات والرموز</h4>
+          <p class="text-[11px] text-slate-300">ابحث عن أي كلمة أو رمز في التطبيق وعدّله فوراً — يُحفظ تلقائياً</p>
+        </div>
+        <button id="close-labels-modal-btn" type="button" class="px-2.5 py-1 rounded-xl hover:bg-white/10 text-slate-300 font-bold">✕</button>
+      </div>
+      <div class="p-3 border-b theme-accent-border bg-black/20">
+        <input id="labels-search-input" type="text" placeholder="🔍 ابحث عن أي كلمة أو عنوان أو إيموجي لتعديله..." class="w-full px-3.5 py-2 rounded-xl bg-black/40 border theme-accent-border text-xs text-white placeholder-slate-400 outline-none" />
+      </div>
+      <div id="labels-editor-fields" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+      <div class="p-4 border-t theme-accent-border theme-surface-deep flex items-center gap-2">
+        <button id="save-labels-btn" type="button" class="flex-1 py-2.5 rounded-xl theme-accent-btn font-black text-xs sm:text-sm transition active:scale-95">حفظ وتطبيق الكل ✅</button>
+        <button id="reset-labels-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-bold hover:bg-rose-500/30 transition">استعادة الافتراضي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const USERS_DB_KEY = 'mouradora_users_db_v1';
+      const CURRENT_USER_KEY = 'mouradora_current_user_email_v1';
+
+      function loadUsersDB() {
+        try { return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function saveUsersDB(db) {
+        try { localStorage.setItem(USERS_DB_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      let usersDB = loadUsersDB();
+      let currentUserEmail = localStorage.getItem(CURRENT_USER_KEY) || null;
+      if (currentUserEmail && !usersDB[currentUserEmail]) {
+        currentUserEmail = null;
+        localStorage.removeItem(CURRENT_USER_KEY);
+      }
+
+      function getCurrentUser() {
+        return currentUserEmail && usersDB[currentUserEmail] ? usersDB[currentUserEmail] : null;
+      }
+      function persistCurrentUser() { saveUsersDB(usersDB); renderUserUI(); }
+      function trackView(title) {
+        const user = getCurrentUser();
+        if (!user) return;
+        user.stats.views = (user.stats.views || 0) + 1;
+        user.lastWatched = title || user.lastWatched;
+        persistCurrentUser();
+      }
+      function trackMessage() {
+        const user = getCurrentUser();
+        if (!user) return;
+        user.stats.messages = (user.stats.messages || 0) + 1;
+        persistCurrentUser();
+      }
+      function trackVote() {
+        const user = getCurrentUser();
+        if (!user) return;
+        user.stats.votes = (user.stats.votes || 0) + 1;
+        persistCurrentUser();
+      }
+      function isItemFavorited(id) {
+        const user = getCurrentUser();
+        if (!user || !Array.isArray(user.favorites)) return false;
+        return user.favorites.some((f) => f.id === id);
+      }
+      function toggleFavorite(item) {
+        const user = getCurrentUser();
+        if (!user) {
+          showToast('📧 سجّل دخولك بالبريد الإلكتروني أولاً لحفظ المفضلة!');
+          openDrawer();
+          switchDrawerTab('account');
+          return;
+        }
+        if (!Array.isArray(user.favorites)) user.favorites = [];
+        const existsIdx = user.favorites.findIndex((f) => f.id === item.id);
+        if (existsIdx >= 0) {
+          user.favorites.splice(existsIdx, 1);
+          showToast(`تمت إزالة "${item.title}" من المفضلة`);
+        } else {
+          user.favorites.unshift({ id: item.id, title: item.title, category: item.category || 'عرض مباشر' });
+          showToast(`❤️ تمت إضافة "${item.title}" إلى مفضلتك!`);
+        }
+        persistCurrentUser();
+        updateFavCurrentButton();
+        renderSectionCards();
+      }
+      function updateFavCurrentButton() {
+        const current = videoPlaylist[currentVideoIdx];
+        const icon = document.getElementById('fav-current-icon');
+        const label = document.getElementById('fav-current-label');
+        if (!current || !icon) return;
+        const fav = isItemFavorited(`vid_${current.title}`);
+        icon.textContent = fav ? '❤️' : '🤍';
+        if (label) label.textContent = fav ? 'في المفضلة' : 'للمفضلة';
+      }
+
+      function renderUserUI() {
+        const user = getCurrentUser();
+        const openAccBtn = document.getElementById('drawer-open-account-btn');
+        const summaryBox = document.getElementById('drawer-user-summary');
+        const loginScreen = document.getElementById('user-login-screen');
+        const userDash = document.getElementById('user-dashboard');
+        const guestActions = document.getElementById('drawer-guest-actions');
+        if (user) {
+          guestActions?.classList.add('hidden');
+          openAccBtn?.classList.add('hidden');
+          summaryBox?.classList.remove('hidden');
+          summaryBox?.classList.add('flex');
+          document.getElementById('drawer-user-name').textContent = user.name;
+          document.getElementById('drawer-user-email').textContent = user.email;
+          loginScreen?.classList.add('hidden');
+          userDash?.classList.remove('hidden');
+          document.getElementById('profile-display-name').textContent = `مرحباً، ${user.name}`;
+          document.getElementById('profile-display-email').textContent = user.email;
+          document.getElementById('stat-views-count').textContent = user.stats.views || 0;
+          document.getElementById('stat-minutes-count').textContent = user.stats.minutes || 0;
+          document.getElementById('stat-messages-count').textContent = user.stats.messages || 0;
+          document.getElementById('stat-votes-count').textContent = user.stats.votes || 0;
+          const favs = user.favorites || [];
+          document.getElementById('user-favorites-count').textContent = favs.length;
+          const favListEl = document.getElementById('user-favorites-list');
+          if (favListEl) {
+            favListEl.innerHTML = favs.length
+              ? favs.map((f) => `
+                <div class="p-2.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold text-white truncate">❤️ ${f.title}</div>
+                    <div class="text-[10px] theme-accent-text">${f.category || 'محتوى مفضل'}</div>
+                  </div>
+                  <button type="button" data-unfav-id="${f.id}" class="unfav-item-btn shrink-0 px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">إزالة</button>
+                </div>
+              `).join('')
+              : '<p class="text-[11px] text-slate-400 text-center py-3">لم تضف أي محتوى للمفضلة بعد.</p>';
+            favListEl.querySelectorAll('.unfav-item-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const id = btn.dataset.unfavId;
+                user.favorites = (user.favorites || []).filter((x) => x.id !== id);
+                persistCurrentUser();
+                updateFavCurrentButton();
+                renderSectionCards();
+              });
+            });
+          }
+          const chatNameInp = document.getElementById('chat-name-input');
+          const tickerNameInp = document.getElementById('ticker-name-input');
+          if (chatNameInp && !chatNameInp.value.trim()) chatNameInp.value = user.name;
+          if (tickerNameInp && !tickerNameInp.value.trim()) tickerNameInp.value = user.name;
+        } else {
+          guestActions?.classList.remove('hidden');
+          openAccBtn?.classList.remove('hidden');
+          summaryBox?.classList.add('hidden');
+          summaryBox?.classList.remove('flex');
+          loginScreen?.classList.remove('hidden');
+          userDash?.classList.add('hidden');
+        }
+        updateFavCurrentButton();
+      }
+
+      setInterval(() => {
+        const user = getCurrentUser();
+        if (user && liveVideo && !liveVideo.paused) {
+          user.stats.minutes = (user.stats.minutes || 0) + 1;
+          saveUsersDB(usersDB);
+          const minEl = document.getElementById('stat-minutes-count');
+          if (minEl) minEl.textContent = user.stats.minutes;
+        }
+      }, 60000);
+
+      let customTextMap = {};
+      try {
+        const savedLabels = localStorage.getItem('mouradora_all_words_v1');
+        if (savedLabels) customTextMap = JSON.parse(savedLabels);
+      } catch (e) {}
+
+      function collectEditableTextNodes() {
+        const nodes = [];
+        const modalEl = document.getElementById('labels-editor-modal');
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentElement.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+            if (modalEl && modalEl.contains(node)) return NodeFilter.FILTER_REJECT;
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n._origText === undefined) n._origText = n.nodeValue.trim();
+          nodes.push(n);
+        }
+        return nodes;
+      }
+
+      function applyUiLabels() {
+        collectEditableTextNodes().forEach((node) => {
+          const orig = node._origText;
+          if (customTextMap[orig] !== undefined && customTextMap[orig] !== '') {
+            node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), customTextMap[orig]);
+          } else {
+            node.nodeValue = orig;
+          }
+        });
+      }
+
+      const labelsModal = document.getElementById('labels-editor-modal');
+      const labelsFields = document.getElementById('labels-editor-fields');
+      const labelsSearchInput = document.getElementById('labels-search-input');
+
+      function renderLabelsEditorFields(filterText = '') {
+        if (!labelsFields) return;
+        const uniqueWords = [...new Set(collectEditableTextNodes().map((n) => n._origText))];
+        const q = filterText.trim().toLowerCase();
+        const filtered = q
+          ? uniqueWords.filter((w) => w.toLowerCase().includes(q) || (customTextMap[w] || '').toLowerCase().includes(q))
+          : uniqueWords;
+        if (filtered.length === 0) {
+          labelsFields.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">لا توجد كلمات مطابقة للبحث.</p>';
+          return;
+        }
+        labelsFields.innerHTML = filtered.map((orig, idx) => {
+          const currentVal = customTextMap[orig] !== undefined ? customTextMap[orig] : orig;
+          const safeOrig = orig.replace(/"/g, '&quot;');
+          const safeVal = currentVal.replace(/"/g, '&quot;');
+          return `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-black/25 border border-white/10">
+              <div class="sm:col-span-5 text-[11px] text-slate-300 font-bold truncate" title="${safeOrig}">${orig}</div>
+              <input type="text" data-orig-word="${safeOrig}" id="word-inp-${idx}" value="${safeVal}" class="sm:col-span-7 w-full px-3 py-1.5 rounded-lg bg-black/40 border theme-accent-border text-xs text-white outline-none" />
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('open-labels-editor-btn')?.addEventListener('click', () => {
+        if (!labelsModal) return;
+        if (labelsSearchInput) labelsSearchInput.value = '';
+        renderLabelsEditorFields('');
+        labelsModal.classList.remove('hidden');
+      });
+      labelsSearchInput?.addEventListener('input', (e) => renderLabelsEditorFields(e.target.value));
+      document.getElementById('close-labels-modal-btn')?.addEventListener('click', () => labelsModal?.classList.add('hidden'));
+      document.getElementById('save-labels-btn')?.addEventListener('click', () => {
+        labelsFields?.querySelectorAll('[data-orig-word]').forEach((inp) => {
+          const orig = inp.getAttribute('data-orig-word');
+          const val = inp.value;
+          if (val && val !== orig) customTextMap[orig] = val;
+          else if (val === orig) delete customTextMap[orig];
+        });
+        try { localStorage.setItem('mouradora_all_words_v1', JSON.stringify(customTextMap)); } catch (e) {}
+        applyUiLabels();
+        labelsModal?.classList.add('hidden');
+        showToast('✅ تم حفظ وتطبيق تعديلات الكلمات بنجاح!');
+      });
+      document.getElementById('reset-labels-btn')?.addEventListener('click', () => {
+        customTextMap = {};
+        try { localStorage.removeItem('mouradora_all_words_v1'); } catch (e) {}
+        applyUiLabels();
+        labelsModal?.classList.add('hidden');
+        showToast('🔄 تمت استعادة جميع الكلمات الافتراضية');
+      });
+
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-2.5 rounded-2xl theme-surface border theme-accent-border text-xs sm:text-sm font-bold text-white shadow-2xl transition-all duration-300 pointer-events-auto';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      // === طبقة المزامنة المشتركة ===
+      const MOURADORA_SYNC_CONFIG = {
+        enabled: false,
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        channelRoom: 'mouradora-tv-live-v1',
+        stateTable: 'mouradora_state',
+        videoBucket: 'mouradora-videos'
+      };
+
+      const SYNC_OVERRIDE_KEY = 'mouradora_supabase_override_v1';
+      const FOLLOWER_CLIENT_ID = 'client_' + Math.random().toString(36).slice(2, 10);
+      const localTabChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('mouradora-tv-local-sync-v1') : null;
+
+      function normalizeSupabaseBaseUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return '';
+        try {
+          const parsed = new URL(rawUrl.trim());
+          parsed.pathname = parsed.pathname.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+          return `${parsed.origin}${parsed.pathname}`;
+        } catch (e) {
+          return rawUrl.trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+        }
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qUrl = params.get('sb_url');
+        const qKey = params.get('sb_key');
+        if (qUrl && qKey) {
+          const cleanUrl = normalizeSupabaseBaseUrl(qUrl);
+          const cleanKey = qKey.trim();
+          MOURADORA_SYNC_CONFIG.supabaseUrl = cleanUrl;
+          MOURADORA_SYNC_CONFIG.supabaseAnonKey = cleanKey;
+          MOURADORA_SYNC_CONFIG.enabled = true;
+          try { localStorage.setItem(SYNC_OVERRIDE_KEY, JSON.stringify({ supabaseUrl: cleanUrl, supabaseAnonKey: cleanKey, enabled: true })); } catch (e) {}
+        } else {
+          const savedOverride = localStorage.getItem(SYNC_OVERRIDE_KEY);
+          if (savedOverride) {
+            const parsed = JSON.parse(savedOverride);
+            if (parsed && parsed.supabaseUrl && parsed.supabaseAnonKey) {
+              MOURADORA_SYNC_CONFIG.supabaseUrl = normalizeSupabaseBaseUrl(parsed.supabaseUrl);
+              MOURADORA_SYNC_CONFIG.supabaseAnonKey = parsed.supabaseAnonKey;
+              MOURADORA_SYNC_CONFIG.enabled = Boolean(parsed.enabled);
+            }
+          }
+        }
+      } catch (e) {}
+
+      function isSupabaseConfigured() {
+        return Boolean(MOURADORA_SYNC_CONFIG.enabled && MOURADORA_SYNC_CONFIG.supabaseUrl && MOURADORA_SYNC_CONFIG.supabaseAnonKey);
+      }
+
+      async function uploadVideoToSupabaseStorage(file, title) {
+        if (!isSupabaseConfigured()) return { ok: false, reason: 'not_linked' };
+        const safeName = (file.name || 'clip.mp4').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60);
+        const objectPath = `owner-uploads/${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${safeName}`;
+        const bucket = MOURADORA_SYNC_CONFIG.videoBucket || 'mouradora-videos';
+        const uploadUrl = `${normalizeSupabaseBaseUrl(MOURADORA_SYNC_CONFIG.supabaseUrl)}/storage/v1/object/${encodeURIComponent(bucket)}/${objectPath}`;
+        const res = await fetch(uploadUrl, {
+          method: 'POST',
+          headers: {
+            'apikey': MOURADORA_SYNC_CONFIG.supabaseAnonKey,
+            'Authorization': `Bearer ${MOURADORA_SYNC_CONFIG.supabaseAnonKey}`,
+            'Content-Type': file.type || 'video/mp4',
+            'x-upsert': 'true'
+          },
+          body: file
+        });
+        if (!res.ok) return { ok: false, reason: 'upload_failed' };
+        const publicUrl = `${normalizeSupabaseBaseUrl(MOURADORA_SYNC_CONFIG.supabaseUrl)}/storage/v1/object/public/${encodeURIComponent(bucket)}/${objectPath}`;
+        return { ok: true, publicUrl, title };
+      }
+
+      let chatHistory = [];
+      try {
+        const savedChat = localStorage.getItem('mouradora_chat_history_v1');
+        if (savedChat) chatHistory = JSON.parse(savedChat);
+      } catch (e) {}
+
+      function saveChatHistory() {
+        chatHistory = chatHistory.slice(-50);
+        try { localStorage.setItem('mouradora_chat_history_v1', JSON.stringify(chatHistory)); } catch (e) {}
+        saveRemoteState('chat_history', chatHistory);
+      }
+      function renderChatHistory() {
+        if (!chatFeed) return;
+        chatFeed.innerHTML = '';
+        chatHistory.forEach((m) => appendChatMessage(m.name, m.msg, m.avatar || '🌟', m.senderId === FOLLOWER_CLIENT_ID));
+      }
+
+      // === قائمة التشغيل (تمت إزالة الأفلام التجريبية بالكامل) ===
+      const DEMO_FILTER_REGEX = /Big Buck Bunny|Sintel|Tears of Steel/i;
+      const defaultVideoPlaylist = [];
+      let videoPlaylist = [];
+      try {
+        const savedPl = JSON.parse(localStorage.getItem('mouradora_playlist_v1') || 'null');
+        if (Array.isArray(savedPl) && savedPl.length) {
+          videoPlaylist = savedPl.filter(
+            (v) => v && typeof v.src === 'string' && !v.src.startsWith('blob:') && !DEMO_FILTER_REGEX.test(v.title || '')
+          );
+          if (videoPlaylist.length !== savedPl.length) {
+            localStorage.setItem('mouradora_playlist_v1', JSON.stringify(videoPlaylist));
+          }
+        }
+      } catch (e) {}
+      let currentVideoIdx = 0;
+      let useCanvasFallback = false;
+      let consecutiveVideoErrors = 0;
+      let hlsInstance = null;
+
+      function savePlaylistState(shouldBroadcast = true) {
+        const shareablePlaylist = videoPlaylist.filter((v) => v && typeof v.src === 'string' && !v.src.startsWith('blob:'));
+        try { localStorage.setItem('mouradora_playlist_v1', JSON.stringify(shareablePlaylist)); } catch (e) {}
+        saveRemoteState('video_playlist', shareablePlaylist);
+        if (shouldBroadcast) broadcastSyncEvent('playlist_update', shareablePlaylist);
+      }
+
+      // === جدول البث (بدون أفلام تجريبية) ===
+      let scheduleData = { today: [], tomorrow: [] };
+      try {
+        const savedSched = localStorage.getItem('mouradora_schedule_v1');
+        if (savedSched) {
+          const parsed = JSON.parse(savedSched);
+          scheduleData = {
+            today: Array.isArray(parsed.today) ? parsed.today.filter((x) => !DEMO_FILTER_REGEX.test(x.title || '')) : [],
+            tomorrow: Array.isArray(parsed.tomorrow) ? parsed.tomorrow.filter((x) => !DEMO_FILTER_REGEX.test(x.title || '')) : []
+          };
+        }
+      } catch (e) {}
+      function saveScheduleData() {
+        try { localStorage.setItem('mouradora_schedule_v1', JSON.stringify(scheduleData)); } catch (e) {}
+        saveRemoteState('schedule_data', scheduleData);
+      }
+
+      // === عناصر المشغل ===
+      const liveVideo = document.getElementById('live-video');
+      const liveIframe = document.getElementById('live-iframe');
+      const canvas = document.getElementById('broadcast-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const tickerTrack = document.getElementById('ticker-track');
+      const tickerBar = document.getElementById('ticker-bar');
+      const chatFeed = document.getElementById('chat-feed');
+      const scheduleList = document.getElementById('schedule-list');
+      const suggestionsList = document.getElementById('suggestions-list');
+      const pausedOverlay = document.getElementById('paused-overlay');
+      const unmuteOverlayBtn = document.getElementById('unmute-overlay-btn');
+      const volumeSlider = document.getElementById('volume-slider');
+      const tvFrame = document.getElementById('tv-frame');
+      const screenShowTitle = document.getElementById('screen-show-title');
+      const screenShowGenre = document.getElementById('screen-show-genre');
+      const screenShowSep = document.getElementById('screen-show-sep');
+
+      function updateScreenLabels(title = '', genre = '') {
+        if (screenShowTitle) screenShowTitle.textContent = title;
+        if (screenShowGenre) screenShowGenre.textContent = genre;
+        if (screenShowSep) {
+          const showSep = Boolean(title && genre);
+          screenShowSep.classList.toggle('hidden', !showSep);
+          screenShowSep.classList.toggle('sm:inline', showSep);
+        }
+      }
+
+      // === محرك الساعة الموحدة (Master Clock) المحسّن لمنع تكرار إعادة التحميل ===
+      const BROADCAST_EPOCH_KEY = 'mouradora_broadcast_epoch_v1';
+      let broadcastEpoch = Date.now();
+      let masterClockInterval = null;
+      let lastDriftCorrectionAt = 0;
+
+      function getPlaylistTotalDurationSec() {
+        return videoPlaylist.reduce((acc, item) => acc + (Number(item.durationSec) || 180), 0) || 180;
+      }
+      function computeMasterSchedulePosition(nowMs = Date.now()) {
+        if (!videoPlaylist.length) return { idx: 0, offsetSec: 0, durationSec: 180 };
+        const totalSec = getPlaylistTotalDurationSec();
+        const elapsedSec = Math.max(0, (nowMs - broadcastEpoch) / 1000);
+        const cyclePosSec = elapsedSec % totalSec;
+        let acc = 0;
+        for (let i = 0; i < videoPlaylist.length; i++) {
+          const dur = Number(videoPlaylist[i].durationSec) || 180;
+          if (cyclePosSec < acc + dur) return { idx: i, offsetSec: cyclePosSec - acc, durationSec: dur };
+          acc += dur;
+        }
+        return { idx: 0, offsetSec: 0, durationSec: Number(videoPlaylist[0].durationSec) || 180 };
+      }
+      function resetBroadcastEpochNow() {
+        const nowEpoch = Date.now();
+        ensureBroadcastEpoch(nowEpoch);
+        saveRemoteState('broadcast_epoch', nowEpoch);
+        broadcastSyncEvent('epoch_update', nowEpoch);
+        return nowEpoch;
+      }
+      function ensureBroadcastEpoch(epochMs) {
+        if (typeof epochMs === 'number' && epochMs > 0) {
+          broadcastEpoch = epochMs;
+          try { localStorage.setItem(BROADCAST_EPOCH_KEY, String(broadcastEpoch)); } catch (e) {}
+        } else {
+          try {
+            const saved = Number(localStorage.getItem(BROADCAST_EPOCH_KEY) || '0');
+            if (saved > 0) broadcastEpoch = saved;
+            else {
+              broadcastEpoch = Date.now();
+              localStorage.setItem(BROADCAST_EPOCH_KEY, String(broadcastEpoch));
+              saveRemoteState('broadcast_epoch', broadcastEpoch);
+            }
+          } catch (e) { broadcastEpoch = Date.now(); }
+        }
+      }
+      function applyMasterClockSync(forceReload = false) {
+        if (!videoPlaylist.length) {
+          updateScreenLabels('', '');
+          return;
+        }
+        if (useCanvasFallback) return;
+        const pos = computeMasterSchedulePosition(Date.now());
+        const item = videoPlaylist[pos.idx];
+        if (!item) return;
+        if (pos.idx !== currentVideoIdx || (forceReload && !liveVideo.src && !liveIframe.src)) {
+          loadVideoAtIndex(pos.idx, { startSec: pos.offsetSec });
+          return;
+        }
+        if (parseYouTubeVideoId(item.src)) return;
+        if (liveVideo && liveVideo.readyState >= 2 && !liveVideo.paused) {
+          const dur = liveVideo.duration;
+          const target = (isFinite(dur) && dur > 10) ? (pos.offsetSec % dur) : pos.offsetSec;
+          const drift = Math.abs((liveVideo.currentTime || 0) - target);
+          const now = Date.now();
+          if (drift > 4 && now - lastDriftCorrectionAt > 10000) {
+            lastDriftCorrectionAt = now;
+            try { liveVideo.currentTime = target; } catch (e) {}
+          }
+        }
+      }
+      function startMasterClockLoop() {
+        if (masterClockInterval) clearInterval(masterClockInterval);
+        masterClockInterval = setInterval(() => {
+          if (document.hidden || !videoPlaylist.length) return;
+          applyMasterClockSync(false);
+        }, 4000);
+      }
+
+      function syncPlayerState() {
+        const cur = videoPlaylist[currentVideoIdx];
+        const isYT = cur && isYouTubeUrl(cur.src);
+        const state = {
+          idx: currentVideoIdx,
+          currentTime: isYT || !liveVideo ? 0 : Math.floor(liveVideo.currentTime || 0),
+          paused: isYT || !liveVideo ? false : liveVideo.paused,
+          isYouTube: Boolean(isYT),
+          updatedAt: Date.now()
+        };
+        saveRemoteState('live_player_state', state);
+        broadcastSyncEvent('player_state', state);
+      }
+      function applyRemotePlayerState(state) {
+        if (!state || !liveVideo || !videoPlaylist.length) return;
+        if (typeof state.idx === 'number' && state.idx !== currentVideoIdx && state.idx >= 0 && state.idx < videoPlaylist.length) {
+          loadVideoAtIndex(state.idx);
+        }
+        const curItem = videoPlaylist[currentVideoIdx];
+        if (curItem && isYouTubeUrl(curItem.src)) { pausedOverlay?.classList.add('hidden'); return; }
+        const icon = document.getElementById('play-pause-icon');
+        const label = document.getElementById('play-pause-label');
+        if (state.paused && !liveVideo.paused) {
+          liveVideo.pause();
+          pausedOverlay?.classList.remove('hidden');
+          if (icon) icon.textContent = '▶️';
+          if (label) label.textContent = 'تشغيل';
+          document.body.classList.remove('video-playing-smooth');
+        } else if (!state.paused && liveVideo.paused) {
+          liveVideo.play().catch(() => {});
+          pausedOverlay?.classList.add('hidden');
+          if (icon) icon.textContent = '⏸';
+          if (label) label.textContent = 'إيقاف مؤقت';
+          document.body.classList.add('video-playing-smooth');
+        }
+      }
+
+      let lastSyncErrorNoticeAt = 0;
+      let syncSocket = null;
+      let syncStatusEl = null;
+      let syncPollTimer = null;
+      let syncHeartbeatTimer = null;
+      let syncReconnectTimer = null;
+      const activeFollowersMap = new Map();
+
+      function reportSyncFailure(statusCode, detail, showToastMsg = false) {
+        if (syncStatusEl) {
+          syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/45 text-rose-200 font-bold';
+          syncStatusEl.textContent = `● خطأ Supabase (${statusCode})`;
+          syncStatusEl.title = String(detail || '').slice(0, 140);
+        }
+        const now = Date.now();
+        if (showToastMsg && now - lastSyncErrorNoticeAt > 12000) {
+          lastSyncErrorNoticeAt = now;
+          showToast(statusCode === 404 ? '⚠️ جدول mouradora_state غير موجود في Supabase.' : `⚠️ تعذّر حفظ المزامنة (${statusCode}).`);
+        }
+      }
+      function reportSyncHealthy() {
+        if (syncStatusEl && (!syncSocket || syncSocket.readyState !== WebSocket.OPEN)) {
+          syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold';
+          syncStatusEl.textContent = '● متصل بـ Supabase (REST)';
+        }
+      }
+      async function saveRemoteState(key, value) {
+        if (!isSupabaseConfigured()) return;
+        try {
+          const url = `${normalizeSupabaseBaseUrl(MOURADORA_SYNC_CONFIG.supabaseUrl)}/rest/v1/${MOURADORA_SYNC_CONFIG.stateTable}?on_conflict=key`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': MOURADORA_SYNC_CONFIG.supabaseAnonKey,
+              'Authorization': `Bearer ${MOURADORA_SYNC_CONFIG.supabaseAnonKey}`,
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify([{ key, value, updated_at: new Date().toISOString() }])
+          });
+          if (!res.ok) reportSyncFailure(res.status, await res.text().catch(() => ''), key !== 'live_player_state');
+          else reportSyncHealthy();
+        } catch (e) { reportSyncFailure('NET', e.message, false); }
+      }
+      async function loadRemoteInitialState() {
+        if (!isSupabaseConfigured()) return;
+        try {
+          const url = `${normalizeSupabaseBaseUrl(MOURADORA_SYNC_CONFIG.supabaseUrl)}/rest/v1/${MOURADORA_SYNC_CONFIG.stateTable}?select=key,value`;
+          const res = await fetch(url, {
+            headers: { 'apikey': MOURADORA_SYNC_CONFIG.supabaseAnonKey, 'Authorization': `Bearer ${MOURADORA_SYNC_CONFIG.supabaseAnonKey}` }
+          });
+          if (!res.ok) { reportSyncFailure(res.status, await res.text().catch(() => ''), false); return; }
+          reportSyncHealthy();
+          const rows = await res.json();
+          if (!Array.isArray(rows)) return;
+          rows.forEach((row) => {
+            if (!row || !row.key) return;
+            if (row.key === 'ticker_messages' && Array.isArray(row.value)) {
+              tickerMessages = row.value;
+              try { localStorage.setItem('mouradora_ticker_messages', JSON.stringify(tickerMessages)); } catch (e) {}
+              renderTicker();
+            } else if (row.key === 'ticker_requests' && Array.isArray(row.value)) {
+              pendingTickerRequests = row.value;
+              try { localStorage.setItem('mouradora_ticker_requests', JSON.stringify(pendingTickerRequests)); } catch (e) {}
+              renderTickerRequests();
+            } else if (row.key === 'schedule_data' && row.value && typeof row.value === 'object') {
+              scheduleData = row.value;
+              try { localStorage.setItem('mouradora_schedule_v1', JSON.stringify(scheduleData)); } catch (e) {}
+              renderSchedule();
+              if (isOwnerLoggedIn) renderAdminScheduleList();
+            } else if (row.key === 'suggestions_data' && Array.isArray(row.value)) {
+              suggestions = row.value;
+              try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+              renderSuggestions();
+            } else if (row.key === 'broadcast_epoch' && typeof row.value === 'number' && row.value > 0) {
+              ensureBroadcastEpoch(row.value);
+            } else if (row.key === 'live_channel_idx' && typeof row.value === 'number' && videoPlaylist.length) {
+              if (row.value !== currentVideoIdx && row.value >= 0 && row.value < videoPlaylist.length) loadVideoAtIndex(row.value);
+            } else if (row.key === 'chat_history' && Array.isArray(row.value)) {
+              const nextSlice = row.value.slice(-50);
+              if (chatHistory.map(m => `${m.id || ''}:${m.msg}`).join('|') !== nextSlice.map(m => `${m.id || ''}:${m.msg}`).join('|')) {
+                chatHistory = nextSlice;
+                try { localStorage.setItem('mouradora_chat_history_v1', JSON.stringify(chatHistory)); } catch (e) {}
+                renderChatHistory();
+              }
+            } else if (row.key === 'video_playlist' && Array.isArray(row.value)) {
+              const cleanRemote = row.value.filter(v => v && typeof v.src === 'string' && !DEMO_FILTER_REGEX.test(v.title || ''));
+              const curItem = videoPlaylist[currentVideoIdx];
+              const isLocalBlob = curItem && typeof curItem.src === 'string' && curItem.src.startsWith('blob:');
+              if (!isLocalBlob) {
+                videoPlaylist = cleanRemote;
+                try { localStorage.setItem('mouradora_playlist_v1', JSON.stringify(videoPlaylist)); } catch (e) {}
+                if (!videoPlaylist.length) updateScreenLabels('', '');
+              }
+            } else if (row.key === 'world_desc' && row.value && typeof row.value === 'object') {
+              worldDescriptions = row.value;
+              try { localStorage.setItem('mouradora_world_desc_v1', JSON.stringify(worldDescriptions)); } catch (e) {}
+              renderWorldDescriptions();
+            } else if (row.key === 'section_cards' && row.value && typeof row.value === 'object') {
+              sectionCards = row.value;
+              try { localStorage.setItem('mouradora_section_cards_v1', JSON.stringify(sectionCards)); } catch (e) {}
+              renderSectionCards();
+            } else if (row.key === 'live_player_state' && row.value && typeof row.value === 'object') {
+              applyRemotePlayerState(row.value);
+            }
+          });
+        } catch (e) {}
+      }
+
+      function updateFollowerPresenceDisplay() {
+        activeFollowersMap.set(FOLLOWER_CLIENT_ID, Date.now());
+        const cutoff = Date.now() - 25000;
+        for (const [id, ts] of activeFollowersMap.entries()) { if (ts < cutoff) activeFollowersMap.delete(id); }
+        const liveCountEl = document.getElementById('chat-online-count');
+        if (liveCountEl && isSupabaseConfigured()) liveCountEl.textContent = (1428 + Math.max(0, activeFollowersMap.size - 1)).toLocaleString('en-US');
+      }
+      function ensureSyncBadge() {
+        const footerRight = document.querySelector('footer .flex.items-center.gap-3');
+        if (!footerRight || document.getElementById('sync-mode-badge')) return;
+        syncStatusEl = document.createElement('span');
+        syncStatusEl.id = 'sync-mode-badge';
+        syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-200 font-bold';
+        syncStatusEl.textContent = MOURADORA_SYNC_CONFIG.enabled ? '● مزامنة مباشرة' : '○ وضع محلي (بانتظار الربط)';
+        footerRight.prepend(syncStatusEl);
+      }
+      function broadcastSyncEvent(type, payload) {
+        const envelope = { type, payload, senderId: FOLLOWER_CLIENT_ID, ts: Date.now() };
+        if (localTabChannel) { try { localTabChannel.postMessage(envelope); } catch (e) {} }
+        if (!MOURADORA_SYNC_CONFIG.enabled || !syncSocket || syncSocket.readyState !== WebSocket.OPEN) return;
+        try {
+          syncSocket.send(JSON.stringify({
+            topic: `realtime:${MOURADORA_SYNC_CONFIG.channelRoom}`,
+            event: 'broadcast',
+            payload: { type: 'sync', event: type, payload: envelope }
+          }));
+        } catch (e) {}
+      }
+      function applyRemoteSyncEvent(msg) {
+        if (!msg || !msg.type) return;
+        if (msg.senderId && msg.senderId === FOLLOWER_CLIENT_ID && msg.type !== 'presence_ping') return;
+        if (msg.type === 'presence_ping') { activeFollowersMap.set(msg.senderId || ('peer_' + Date.now()), Date.now()); updateFollowerPresenceDisplay(); }
+        else if (msg.type === 'ticker_update' && Array.isArray(msg.payload)) { tickerMessages = msg.payload; renderTicker(); }
+        else if (msg.type === 'ticker_request' && msg.payload && !pendingTickerRequests.some((r) => r.id === msg.payload.id)) { pendingTickerRequests.unshift(msg.payload); renderTickerRequests(); }
+        else if (msg.type === 'ticker_requests_sync' && Array.isArray(msg.payload)) { pendingTickerRequests = msg.payload; renderTickerRequests(); }
+        else if (msg.type === 'chat_message' && msg.payload) appendChatMessage(msg.payload.name, msg.payload.msg, msg.payload.avatar || '🌟', false);
+        else if (msg.type === 'schedule_update' && msg.payload) { scheduleData = msg.payload; renderSchedule(); if (isOwnerLoggedIn) renderAdminScheduleList(); }
+        else if (msg.type === 'suggestions_update' && Array.isArray(msg.payload)) { suggestions = msg.payload; renderSuggestions(); }
+        else if (msg.type === 'epoch_update' && typeof msg.payload === 'number') { ensureBroadcastEpoch(msg.payload); applyMasterClockSync(true); }
+        else if (msg.type === 'channel_idx' && typeof msg.payload === 'number' && videoPlaylist.length) {
+          if (msg.payload !== currentVideoIdx && msg.payload >= 0 && msg.payload < videoPlaylist.length) loadVideoAtIndex(msg.payload);
+        } else if (msg.type === 'playlist_update' && Array.isArray(msg.payload)) {
+          videoPlaylist = msg.payload.filter(v => v && !DEMO_FILTER_REGEX.test(v.title || ''));
+          try { localStorage.setItem('mouradora_playlist_v1', JSON.stringify(videoPlaylist)); } catch (e) {}
+          if (videoPlaylist.length) { if (currentVideoIdx >= videoPlaylist.length) currentVideoIdx = 0; loadVideoAtIndex(currentVideoIdx); }
+          else updateScreenLabels('', '');
+        } else if (msg.type === 'world_desc_update' && msg.payload) { worldDescriptions = msg.payload; renderWorldDescriptions(); }
+        else if (msg.type === 'cards_update' && msg.payload) { sectionCards = msg.payload; renderSectionCards(); }
+        else if (msg.type === 'chat_clear') { chatHistory = []; if (chatFeed) chatFeed.innerHTML = ''; }
+        else if (msg.type === 'player_state' && msg.payload) applyRemotePlayerState(msg.payload);
+      }
+      if (localTabChannel) localTabChannel.onmessage = (ev) => applyRemoteSyncEvent(ev.data);
+
+      function initRealtimeSync() {
+        ensureSyncBadge();
+        updateFollowerPresenceDisplay();
+        if (syncPollTimer) clearInterval(syncPollTimer);
+        if (syncHeartbeatTimer) clearInterval(syncHeartbeatTimer);
+        if (syncReconnectTimer) clearTimeout(syncReconnectTimer);
+        if (!isSupabaseConfigured()) return;
+        loadRemoteInitialState();
+        syncPollTimer = setInterval(loadRemoteInitialState, 3000);
+        syncHeartbeatTimer = setInterval(() => { broadcastSyncEvent('presence_ping', { clientId: FOLLOWER_CLIENT_ID }); updateFollowerPresenceDisplay(); }, 10000);
+        try {
+          const wsUrl = normalizeSupabaseBaseUrl(MOURADORA_SYNC_CONFIG.supabaseUrl).replace(/^https:\/\//, 'wss://').replace(/^http:\/\//, 'ws://') +
+            `/realtime/v1/websocket?apikey=${encodeURIComponent(MOURADORA_SYNC_CONFIG.supabaseAnonKey)}&vsn=1.0.0`;
+          if (syncSocket) { try { syncSocket.close(); } catch (e) {} }
+          syncSocket = new WebSocket(wsUrl);
+          syncSocket.onopen = () => {
+            if (syncStatusEl) {
+              syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold';
+              syncStatusEl.textContent = '● مزامنة مشتركة نشطة';
+            }
+            syncSocket.send(JSON.stringify({
+              topic: `realtime:${MOURADORA_SYNC_CONFIG.channelRoom}`,
+              event: 'phx_join',
+              payload: { config: { broadcast: { self: false }, postgres_changes: [{ event: '*', schema: 'public', table: MOURADORA_SYNC_CONFIG.stateTable }] } },
+              ref: '1'
+            }));
+            broadcastSyncEvent('presence_ping', { clientId: FOLLOWER_CLIENT_ID });
+          };
+          syncSocket.onmessage = (event) => {
+            try {
+              const data = JSON.parse(event.data);
+              if (data.event === 'broadcast' && data.payload && data.payload.payload) applyRemoteSyncEvent(data.payload.payload);
+              else if (data.event === 'postgres_changes') loadRemoteInitialState();
+            } catch (e) {}
+          };
+          syncSocket.onclose = () => {
+            if (syncStatusEl) {
+              syncStatusEl.className = 'px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-200 font-bold';
+              syncStatusEl.textContent = '○ إعادة اتصال تلقائية...';
+            }
+            if (isSupabaseConfigured()) syncReconnectTimer = setTimeout(initRealtimeSync, 4000);
+          };
+        } catch (e) {}
+      }
+
+      let tickerMessages = [
+        '🌟 أهلاً بكم في قناة مُرادُورا للأنيميشن المباشر 24/7!',
+        '📺 بث متواصل لأروع أفلام ومسلسلات الكرتون والمغامرات.',
+        '📩 أرسل رسالتك عبر نموذج الطلبات لتُعرض على الشريط بعد موافقة المالك.'
+      ];
+      try { const savedTicker = localStorage.getItem('mouradora_ticker_messages'); if (savedTicker) tickerMessages = JSON.parse(savedTicker); } catch (e) {}
+      let pendingTickerRequests = [];
+      try { const savedReqs = localStorage.getItem('mouradora_ticker_requests'); if (savedReqs) pendingTickerRequests = JSON.parse(savedReqs); } catch (e) {}
+
+      function saveTickerRequests() { try { localStorage.setItem('mouradora_ticker_requests', JSON.stringify(pendingTickerRequests)); } catch (e) {} saveRemoteState('ticker_requests', pendingTickerRequests); }
+      function saveTickerMessages() { try { localStorage.setItem('mouradora_ticker_messages', JSON.stringify(tickerMessages)); } catch (e) {} saveRemoteState('ticker_messages', tickerMessages); }
+
+      function renderTickerRequests() {
+        const listEl = document.getElementById('admin-ticker-requests-list');
+        const countEl = document.getElementById('pending-ticker-count');
+        if (countEl) countEl.textContent = `${pendingTickerRequests.length} معلق`;
+        if (!listEl) return;
+        if (!pendingTickerRequests.length) { listEl.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2">لا توجد طلبات معلقة حالياً.</p>'; return; }
+        listEl.innerHTML = pendingTickerRequests.map((req) => `
+          <div class="p-2.5 rounded-xl bg-black/35 border border-white/10 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black theme-accent-text">${req.name}</span>
+              <span class="text-[10px] text-slate-400">${req.time || ''}</span>
+            </div>
+            <p class="text-slate-100 leading-relaxed">${req.msg}</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-approve-id="${req.id}" class="approve-ticker-btn flex-1 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">موافقة ونشر ✓</button>
+              <button type="button" data-reject-id="${req.id}" class="reject-ticker-btn flex-1 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold">رفض ✕</button>
+            </div>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('.approve-ticker-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.approveId);
+            const req = pendingTickerRequests.find((r) => r.id === id);
+            if (!req) return;
+            tickerMessages.unshift(`💬 ${req.name}: ${req.msg}`);
+            saveTickerMessages(); renderTicker();
+            pendingTickerRequests = pendingTickerRequests.filter((r) => r.id !== id);
+            saveTickerRequests(); renderTickerRequests();
+            broadcastSyncEvent('ticker_update', tickerMessages);
+            broadcastSyncEvent('ticker_requests_sync', pendingTickerRequests);
+            showToast('✅ تم قبول الرسالة ونشرها على شريط القناة!');
+          });
+        });
+        listEl.querySelectorAll('.reject-ticker-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pendingTickerRequests = pendingTickerRequests.filter((r) => r.id !== Number(btn.dataset.rejectId));
+            saveTickerRequests(); renderTickerRequests();
+            showToast('🗑️ تم رفض الطلب وحذفه');
+          });
+        });
+      }
+
+      let isTickerVisible = true;
+      let isCrtActive = false;
+      let currentScheduleDay = 'today';
+      let onlineCount = 1428;
+
+      const simulatedChatPool = [
+        { name: 'سارة', avatar: '🌸', msg: 'البث اليوم رائع جداً ومريح للعين!' },
+        { name: 'عمر', avatar: '⚡', msg: 'أحببت أجواء قناة مُرادُورا الجديدة.' },
+        { name: 'يوسف', avatar: '🍿', msg: 'تحياتي لجميع أصدقاء المدينة!' },
+        { name: 'مريم', avatar: '💖', msg: 'وضع الفتيات ألوانه جميلة جداً!' }
+      ];
+
+      let suggestions = [
+        { id: 1, title: 'مغامرات سبونج بوب الخاصة', type: 'مسلسل', votes: 42, voted: false },
+        { id: 2, title: 'عودة باتمان: ليلة الظلال', type: 'فيلم', votes: 37, voted: false },
+        { id: 3, title: 'سبايدر مان: عبر العوالم', type: 'فيلم', votes: 51, voted: false }
+      ];
+
+      function applyTheme(theme) {
+        const isGirls = theme === 'girls';
+        document.body.classList.toggle('theme-girls', isGirls);
+        document.body.classList.toggle('theme-youth', !isGirls);
+        const youthBtn = document.getElementById('theme-youth-btn');
+        const girlsBtn = document.getElementById('theme-girls-btn');
+        if (youthBtn && girlsBtn) {
+          youthBtn.className = !isGirls ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition theme-accent-btn' : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+          girlsBtn.className = isGirls ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition theme-accent-btn' : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+        }
+        const s1 = document.getElementById('crest-accent-stop-1');
+        const s2 = document.getElementById('crest-accent-stop-2');
+        const s3 = document.getElementById('crest-accent-stop-3');
+        const b1 = document.getElementById('crest-bg-stop-1');
+        const b2 = document.getElementById('crest-bg-stop-2');
+        if (s1 && s2 && s3) {
+          s1.setAttribute('stop-color', isGirls ? '#34D399' : '#F5D76E');
+          s2.setAttribute('stop-color', isGirls ? '#10B981' : '#D4AF37');
+          s3.setAttribute('stop-color', isGirls ? '#059669' : '#B8860B');
+        }
+        if (b1 && b2) {
+          b1.setAttribute('stop-color', isGirls ? '#831843' : '#132F57');
+          b2.setAttribute('stop-color', isGirls ? '#500724' : '#0B1F3A');
+        }
+        const hudShield = document.getElementById('hud-logo-shield');
+        const hudArch = document.getElementById('hud-logo-arch');
+        const hudStar = document.getElementById('hud-logo-star');
+        if (hudShield) { hudShield.setAttribute('fill', isGirls ? '#500724' : '#0B1F3A'); hudShield.setAttribute('stroke', isGirls ? '#10B981' : '#D4AF37'); }
+        if (hudArch) hudArch.setAttribute('stroke', isGirls ? '#34D399' : '#F5D76E');
+        if (hudStar) hudStar.setAttribute('fill', isGirls ? '#34D399' : '#F5D76E');
+        try { localStorage.setItem('mouradora_theme', theme); } catch (e) {}
+      }
+
+      document.getElementById('theme-youth-btn')?.addEventListener('click', () => { applyTheme('youth'); showToast('⚡ تم تفعيل وضع الشباب (كحلي وذهبي)'); });
+      document.getElementById('theme-girls-btn')?.addEventListener('click', () => { applyTheme('girls'); showToast('🌸 تم تفعيل وضع الفتيات (وردي وزمردي)'); });
+      applyTheme(localStorage.getItem('mouradora_theme') || 'youth');
+
+      document.getElementById('tv-mode-select')?.addEventListener('change', (e) => {
+        document.body.classList.remove('tv-mode-screen', 'tv-mode-light');
+        if (e.target.value === 'screen') document.body.classList.add('tv-mode-screen');
+        if (e.target.value === 'light') document.body.classList.add('tv-mode-light');
+      });
+
+      function togglePlayPause() {
+        if (!liveVideo || !videoPlaylist.length) return;
+        const icon = document.getElementById('play-pause-icon');
+        const label = document.getElementById('play-pause-label');
+        if (liveVideo.paused) {
+          liveVideo.play().catch(() => {});
+          pausedOverlay?.classList.add('hidden');
+          if (icon) icon.textContent = '⏸';
+          if (label) label.textContent = 'إيقاف مؤقت';
+          document.body.classList.add('video-playing-smooth');
+          syncPlayerState();
+        } else {
+          liveVideo.pause();
+          pausedOverlay?.classList.remove('hidden');
+          if (icon) icon.textContent = '▶️';
+          if (label) label.textContent = 'تشغيل';
+          document.body.classList.remove('video-playing-smooth');
+          syncPlayerState();
+        }
+      }
+      function toggleMute() {
+        if (!liveVideo) return;
+        liveVideo.muted = !liveVideo.muted;
+        const muteIcon = document.getElementById('mute-icon');
+        if (muteIcon) muteIcon.textContent = liveVideo.muted ? '🔇' : '🔊';
+        unmuteOverlayBtn?.classList.toggle('hidden', !liveVideo.muted);
+      }
+      unmuteOverlayBtn?.addEventListener('click', () => { if (liveVideo && liveVideo.muted) toggleMute(); });
+      volumeSlider?.addEventListener('input', (e) => {
+        if (!liveVideo) return;
+        const val = Number(e.target.value) / 100;
+        liveVideo.volume = val;
+        if (val > 0 && liveVideo.muted) toggleMute();
+      });
+      function toggleTicker() {
+        isTickerVisible = !isTickerVisible;
+        tickerBar?.classList.toggle('opacity-0', !isTickerVisible);
+        tickerBar?.classList.toggle('pointer-events-none', !isTickerVisible);
+        const lbl = document.getElementById('ticker-toggle-label');
+        if (lbl) lbl.textContent = isTickerVisible ? 'إخفاء الشريط' : 'إظهار الشريط';
+      }
+      function toggleCRT() { isCrtActive = !isCrtActive; tvFrame?.classList.toggle('crt-active', isCrtActive); }
+      function toggleFullscreen() {
+        const wrapper = document.getElementById('tv-screen-wrapper');
+        if (!wrapper) return;
+        if (!document.fullscreenElement) wrapper.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      }
+
+      // === أدوات تحويل وتشغيل الروابط على كل الأجهزة ===
+      function normalizePlayableUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return '';
+        const url = rawUrl.trim();
+        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+        if (driveMatch && driveMatch[1]) {
+          return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+        }
+        return url;
+      }
+      function parseYouTubeVideoId(url) {
+        if (!url || typeof url !== 'string') return null;
+        const trimmed = url.trim();
+        const patterns = [
+          /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([A-Za-z0-9_-]{11})/,
+          /^([A-Za-z0-9_-]{11})$/
+        ];
+        for (const p of patterns) {
+          const m = trimmed.match(p);
+          if (m && m[1]) return m[1];
+        }
+        return null;
+      }
+      function buildYouTubeEmbedUrl(videoId) {
+        const origin = (window.location.origin && window.location.origin.startsWith('http')) ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+        return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1${origin}`;
+      }
+      function isYouTubeUrl(url) { return Boolean(parseYouTubeVideoId(url)); }
+
+      let ytEmbedTimer = null;
+      const ytFallbackBanner = document.getElementById('yt-fallback-banner');
+      const ytWatchExternalLink = document.getElementById('yt-watch-external-link');
+      const ytRetryEmbedBtn = document.getElementById('yt-retry-embed-btn');
+      function hideYtFallback() {
+        if (ytEmbedTimer) { clearTimeout(ytEmbedTimer); ytEmbedTimer = null; }
+        ytFallbackBanner?.classList.add('hidden');
+      }
+      ytRetryEmbedBtn?.addEventListener('click', () => { hideYtFallback(); loadVideoAtIndex(currentVideoIdx); });
+      liveIframe?.addEventListener('load', hideYtFallback);
+
+      function loadVideoAtIndex(idx, opts = {}) {
+        if (!videoPlaylist.length) {
+          updateScreenLabels('', '');
+          if (liveVideo) { liveVideo.pause(); liveVideo.removeAttribute('src'); liveVideo.load(); }
+          if (liveIframe) { liveIframe.src = ''; liveIframe.classList.add('hidden'); }
+          return;
+        }
+        currentVideoIdx = (idx + videoPlaylist.length) % videoPlaylist.length;
+        const item = videoPlaylist[currentVideoIdx];
+        updateScreenLabels(item.title || '', item.genre || 'بث مباشر • HD');
+        updateFavCurrentButton();
+        trackView(item.title);
+        if (useCanvasFallback) return;
+
+        if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+
+        const ytId = parseYouTubeVideoId(item.src);
+        hideYtFallback();
+        if (ytId && liveIframe) {
+          if (liveVideo) { liveVideo.pause(); liveVideo.removeAttribute('src'); liveVideo.load(); liveVideo.classList.add('hidden'); }
+          canvas?.classList.add('hidden');
+          liveIframe.classList.remove('hidden');
+          liveIframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          liveIframe.src = buildYouTubeEmbedUrl(ytId);
+          if (ytWatchExternalLink) ytWatchExternalLink.href = `https://www.youtube.com/watch?v=${ytId}`;
+          ytEmbedTimer = setTimeout(() => { ytFallbackBanner?.classList.remove('hidden'); }, 20000);
+          pausedOverlay?.classList.add('hidden');
+          document.body.classList.add('video-playing-smooth');
+          return;
+        }
+
+        if (liveVideo) {
+          if (liveIframe) { liveIframe.src = ''; liveIframe.classList.add('hidden'); }
+          canvas?.classList.add('hidden');
+          liveVideo.classList.remove('hidden');
+          liveVideo.playsInline = true;
+          liveVideo.setAttribute('webkit-playsinline', '');
+          liveVideo.onerror = () => {
+            consecutiveVideoErrors += 1;
+            if (consecutiveVideoErrors >= videoPlaylist.length) {
+              consecutiveVideoErrors = 0;
+              useCanvasFallback = true;
+              canvas?.classList.remove('hidden');
+              liveVideo.classList.add('hidden');
+              const lbl = document.getElementById('engine-toggle-label');
+              if (lbl) lbl.textContent = 'العودة للفيديو';
+              showToast('⚠️ تعذّر تشغيل روابط الفيديو حالياً؛ تم التحويل إلى البث المباشر البديل.');
+              return;
+            }
+            if (videoPlaylist.length > 1) {
+              showToast('⚠️ تعذّر تشغيل المقطع، جاري الانتقال للمقطع التالي...');
+              loadVideoAtIndex((currentVideoIdx + 1) % videoPlaylist.length);
+            }
+          };
+
+          const cleanSrc = normalizePlayableUrl(item.src);
+          const startSec = Number(opts.startSec || 0);
+
+          if (/\.m3u8(\?|$)/i.test(cleanSrc) && window.Hls && Hls.isSupported()) {
+            hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+            hlsInstance.loadSource(cleanSrc);
+            hlsInstance.attachMedia(liveVideo);
+            hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+              if (startSec > 0) { try { liveVideo.currentTime = startSec; } catch (e) {} }
+              liveVideo.play().then(() => { document.body.classList.add('video-playing-smooth'); pausedOverlay?.classList.add('hidden'); }).catch(() => {});
+            });
+            return;
+          }
+
+          const onMeta = () => {
+            liveVideo.removeEventListener('loadedmetadata', onMeta);
+            if (isFinite(liveVideo.duration) && liveVideo.duration > 0) {
+              videoPlaylist[currentVideoIdx].durationSec = Math.floor(liveVideo.duration);
+              if (startSec > 0) { try { liveVideo.currentTime = startSec % liveVideo.duration; } catch (e) {} }
+            }
+          };
+          liveVideo.addEventListener('loadedmetadata', onMeta);
+          liveVideo.preload = 'auto';
+          liveVideo.src = cleanSrc;
+          liveVideo.load();
+          liveVideo.play().then(() => {
+            document.body.classList.add('video-playing-smooth');
+            pausedOverlay?.classList.add('hidden');
+          }).catch(() => {});
+        }
+      }
+
+      document.getElementById('next-video-btn')?.addEventListener('click', () => {
+        if (!videoPlaylist.length) { showToast('لا توجد مقاطع مضافة في قائمة التشغيل بعد.'); return; }
+        loadVideoAtIndex(currentVideoIdx + 1);
+        resetBroadcastEpochNow();
+        saveRemoteState('live_channel_idx', currentVideoIdx);
+        broadcastSyncEvent('channel_idx', currentVideoIdx);
+        syncPlayerState();
+        showToast('⏭ تم الانتقال للعرض التالي');
+      });
+
+      document.getElementById('fav-current-btn')?.addEventListener('click', () => {
+        const current = videoPlaylist[currentVideoIdx];
+        if (!current) return;
+        toggleFavorite({ id: `vid_${current.title}`, title: current.title, category: current.genre || 'بث مباشر' });
+      });
+
+      document.getElementById('toggle-ticker-btn')?.addEventListener('click', toggleTicker);
+      document.getElementById('toggle-engine-btn')?.addEventListener('click', () => {
+        useCanvasFallback = !useCanvasFallback;
+        canvas?.classList.toggle('hidden', !useCanvasFallback);
+        if (useCanvasFallback) {
+          hideYtFallback();
+          liveVideo?.classList.add('hidden');
+          if (liveIframe) { liveIframe.src = ''; liveIframe.classList.add('hidden'); }
+        } else {
+          loadVideoAtIndex(currentVideoIdx);
+        }
+        const lbl = document.getElementById('engine-toggle-label');
+        if (lbl) lbl.textContent = useCanvasFallback ? 'العودة للفيديو' : 'بث كرتون مباشر';
+      });
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const rect = canvas.parentElement?.getBoundingClientRect();
+        if (!rect) return;
+        canvas.width = rect.width || 640;
+        canvas.height = rect.height || 360;
+      }
+      let animT = 0;
+      function animateBroadcastCanvas() {
+        requestAnimationFrame(animateBroadcastCanvas);
+        if (document.hidden || !useCanvasFallback || !ctx || !canvas) return;
+        animT += 0.025;
+        const w = canvas.width, h = canvas.height;
+        const isGirls = document.body.classList.contains('theme-girls');
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, isGirls ? '#500724' : '#0a192f');
+        grad.addColorStop(1, isGirls ? '#831843' : '#112240');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = isGirls ? 'rgba(52, 211, 153, 0.25)' : 'rgba(251, 191, 36, 0.22)';
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.arc(((i * 180 + animT * 45) % (w + 120)) - 60, h * 0.5 + Math.sin(animT + i) * 55, 22 + i * 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      document.getElementById('play-pause-btn')?.addEventListener('click', togglePlayPause);
+      document.getElementById('mute-btn')?.addEventListener('click', toggleMute);
+      document.getElementById('crt-toggle-btn')?.addEventListener('click', toggleCRT);
+      document.getElementById('fullscreen-btn')?.addEventListener('click', toggleFullscreen);
+
+      const rightDrawer = document.getElementById('right-drawer');
+      const drawerOverlay = document.getElementById('drawer-overlay');
+      function openDrawer() { rightDrawer.classList.remove('translate-x-full'); drawerOverlay.classList.remove('hidden'); }
+      function closeDrawer() { rightDrawer.classList.add('translate-x-full'); drawerOverlay.classList.add('hidden'); }
+      document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      drawerOverlay.addEventListener('click', closeDrawer);
+
+      function switchDrawerTab(tabName) {
+        document.querySelectorAll('.drawer-tab-content').forEach((el) => el.classList.add('hidden'));
+        document.getElementById(`drawer-tab-${tabName}`)?.classList.remove('hidden');
+        document.querySelectorAll('.drawer-tab-btn').forEach((btn) => {
+          btn.className = btn.dataset.drawerTab === tabName
+            ? 'drawer-tab-btn py-2 px-1 rounded-xl theme-accent-btn text-[10px] font-black transition text-center'
+            : 'drawer-tab-btn py-2 px-1 rounded-xl text-slate-300 hover:text-white text-[10px] font-bold transition text-center';
+        });
+      }
+      document.querySelectorAll('.drawer-tab-btn').forEach((btn) => btn.addEventListener('click', () => switchDrawerTab(btn.dataset.drawerTab)));
+
+      function quickLogin(email, name, msg) {
+        if (!usersDB[email]) usersDB[email] = { email, name, stats: { views: 1, minutes: 0, messages: 0, votes: 0 }, favorites: [] };
+        currentUserEmail = email;
+        localStorage.setItem(CURRENT_USER_KEY, email);
+        persistCurrentUser(); renderSectionCards(); showToast(msg);
+      }
+      document.getElementById('quick-google-login-btn')?.addEventListener('click', () => quickLogin('google.user@mouradora.local', 'عضو Google', '🌐 تم تسجيل الدخول السريع بحساب Google!'));
+      document.getElementById('quick-guest-login-btn')?.addEventListener('click', () => quickLogin('guest@mouradora.local', 'ضيف مُرادُورا', '⚡ تم الدخول كضيف!'));
+      document.getElementById('drawer-quick-google-btn')?.addEventListener('click', () => quickLogin('google.user@mouradora.local', 'عضو Google', '🌐 تم تسجيل الدخول السريع بحساب Google!'));
+      document.getElementById('drawer-quick-guest-btn')?.addEventListener('click', () => quickLogin('guest@mouradora.local', 'ضيف مُرادُورا', '⚡ تم الدخول كضيف!'));
+      document.getElementById('drawer-open-account-btn')?.addEventListener('click', () => switchDrawerTab('account'));
+      document.getElementById('drawer-goto-profile-btn')?.addEventListener('click', () => switchDrawerTab('account'));
+
+      document.getElementById('user-login-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInp = document.getElementById('user-email-input');
+        const nameInp = document.getElementById('user-name-input');
+        const errEl = document.getElementById('user-login-error');
+        const email = emailInp.value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl?.classList.remove('hidden'); return; }
+        errEl?.classList.add('hidden');
+        const displayName = nameInp.value.trim() || email.split('@')[0];
+        if (!usersDB[email]) usersDB[email] = { email, name: displayName, stats: { views: 1, minutes: 0, messages: 0, votes: 0 }, favorites: [] };
+        else if (nameInp.value.trim()) usersDB[email].name = nameInp.value.trim();
+        currentUserEmail = email;
+        localStorage.setItem(CURRENT_USER_KEY, email);
+        emailInp.value = ''; nameInp.value = '';
+        persistCurrentUser(); renderSectionCards();
+        showToast(`✅ مرحباً بك يا ${usersDB[email].name}!`);
+      });
+
+      document.getElementById('user-logout-btn')?.addEventListener('click', () => {
+        currentUserEmail = null; localStorage.removeItem(CURRENT_USER_KEY);
+        renderUserUI(); renderSectionCards(); showToast('تم تسجيل الخروج من حسابك');
+      });
+
+      const sbUrlInp = document.getElementById('custom-sb-url');
+      const sbKeyInp = document.getElementById('custom-sb-key');
+
+      document.getElementById('user-apply-sync-link-btn')?.addEventListener('click', () => {
+        const inp = document.getElementById('user-sync-link-input');
+        const rawLink = (inp?.value || '').trim();
+        if (!rawLink) { showToast('الصق رابط ربط الأجهزة أولاً'); return; }
+        try {
+          const parsedUrl = new URL(rawLink, window.location.href);
+          const qUrl = (parsedUrl.searchParams.get('sb_url') || '').trim();
+          const qKey = (parsedUrl.searchParams.get('sb_key') || '').trim();
+          if (!qUrl || !qKey) { showToast('الرابط غير مكتمل: يجب أن يحتوي على sb_url و sb_key'); return; }
+          MOURADORA_SYNC_CONFIG.supabaseUrl = normalizeSupabaseBaseUrl(qUrl);
+          MOURADORA_SYNC_CONFIG.supabaseAnonKey = qKey;
+          MOURADORA_SYNC_CONFIG.enabled = true;
+          try { localStorage.setItem(SYNC_OVERRIDE_KEY, JSON.stringify({ supabaseUrl: qUrl, supabaseAnonKey: qKey, enabled: true })); } catch (e) {}
+          if (sbUrlInp) sbUrlInp.value = qUrl;
+          if (sbKeyInp) sbKeyInp.value = qKey;
+          if (inp) inp.value = '';
+          initRealtimeSync();
+          showToast('✅ تم تفعيل ربط الأجهزة والمزامنة المشتركة بنجاح!');
+        } catch (e) { showToast('تأكد من إدخال رابط صحيح'); }
+      });
+
+      let worldDescriptions = {
+        city: 'مدينة مُرادُورا عالمٌ نابض بالألوان والمغامرات، يجمع بين أحياء الكلاسيكيات والخيال الحديث.',
+        characters: 'تضم المدينة أبطالاً وشخصيات محبوبة، مثل: سبونج بوب، توم وجيري، باتمان، وسبايدر مان.'
+      };
+      try { const savedDesc = localStorage.getItem('mouradora_world_desc_v1'); if (savedDesc) worldDescriptions = JSON.parse(savedDesc); } catch (e) {}
+      function renderWorldDescriptions() {
+        document.getElementById('city-world-summary-display').textContent = worldDescriptions.city;
+        document.getElementById('characters-world-summary-display').textContent = worldDescriptions.characters;
+        document.getElementById('admin-city-desc-input').value = worldDescriptions.city;
+        document.getElementById('admin-chars-desc-input').value = worldDescriptions.characters;
+      }
+
+      const defaultSectionCards = {
+        guide: [{ id: 101, title: 'بث مُرادُورا المتواصل 24/7', desc: 'أفلام ومسلسلات أنيميشن مختارة بعناية على مدار الساعة.', img: 'https://placehold.co/600x320/112240/fbbf24?text=MOURADORA+GUIDE' }],
+        city: [{ id: 201, title: 'ساحة دروب مُرادُورا', desc: 'ملتقى المغامرات والقصص الكرتونية في قلب مدينة مُرادُورا.', img: 'https://placehold.co/600x320/172a46/fcd34d?text=MOURADORA+CITY' }],
+        characters: [
+          { id: 301, title: 'سبونج بوب', desc: 'شخصية مرحة ومغامرة من أعماق البحر في عالم مُرادُورا.', img: 'https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/SpongeBob_SquarePants_character.svg/400px-SpongeBob_SquarePants_character.svg.png' },
+          { id: 302, title: 'سبايدر مان', desc: 'بطل المغامرات السريعة وحامي الأسطح في دروب الأكشن.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Spider-Man_emblem.svg/400px-Spider-Man_emblem.svg.png' }
+        ]
+      };
+      let sectionCards = defaultSectionCards;
+      try { const savedCards = localStorage.getItem('mouradora_section_cards_v1'); if (savedCards) sectionCards = JSON.parse(savedCards); } catch (e) {}
+      function saveSectionCards() { try { localStorage.setItem('mouradora_section_cards_v1', JSON.stringify(sectionCards)); } catch (e) {} }
+
+      let ownerPin = localStorage.getItem('mouradora_owner_pin') || '141004';
+      let isOwnerLoggedIn = sessionStorage.getItem('mouradora_owner_auth') === 'true';
+
+      function renderSectionCards() {
+        ['guide', 'city', 'characters'].forEach((sec) => {
+          const container = document.getElementById(`drawer-${sec}-cards`);
+          if (!container) return;
+          const items = sectionCards[sec] || [];
+          container.innerHTML = items.map((card) => {
+            const fav = isItemFavorited(`card_${card.id}`);
+            return `
+            <div class="rounded-2xl overflow-hidden theme-surface-deep border theme-accent-border shadow-md">
+              ${card.img ? `<img src="${card.img}" alt="${card.title}" onerror="this.onerror=null;this.src='https://placehold.co/600x320/112240/fbbf24?text=MOURADORA';" class="w-full h-36 object-cover bg-black/30" />` : ''}
+              <div class="p-3 space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h5 class="text-sm font-black text-white">${card.title}</h5>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-fav-sec="${sec}" data-fav-id="${card.id}" class="fav-card-btn px-2 py-0.5 rounded-lg bg-black/30 border border-white/15 text-xs">${fav ? '❤️' : '🤍'}</button>
+                    ${isOwnerLoggedIn ? `<button type="button" data-del-sec="${sec}" data-del-id="${card.id}" class="del-card-btn px-2 py-0.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">حذف</button>` : ''}
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">${card.desc}</p>
+              </div>
+            </div>`;
+          }).join('') || `<p class="text-xs text-slate-400 text-center py-4">لا توجد بطاقات بعد في هذا القسم.</p>`;
+        });
+        document.querySelectorAll('.fav-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sec = btn.dataset.favSec, id = Number(btn.dataset.favId);
+            const card = (sectionCards[sec] || []).find((c) => c.id === id);
+            if (card) toggleFavorite({ id: `card_${card.id}`, title: card.title, category: sec === 'guide' ? 'دليل البث' : sec === 'city' ? 'مدينة مُرادُورا' : 'شخصيات المدينة' });
+          });
+        });
+        document.querySelectorAll('.del-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sec = btn.dataset.delSec, id = Number(btn.dataset.delId);
+            sectionCards[sec] = (sectionCards[sec] || []).filter((c) => c.id !== id);
+            saveSectionCards(); renderSectionCards(); showToast('🗑️ تم حذف البطاقة بنجاح');
+          });
+        });
+      }
+
+      function renderAdminScheduleList() {
+        const listEl = document.getElementById('admin-sched-items-list');
+        if (!listEl) return;
+        const dayKey = document.getElementById('admin-sched-day').value || 'today';
+        const items = scheduleData[dayKey] || [];
+        listEl.innerHTML = items.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-black/35 border border-white/10 text-[11px]">
+            <span class="truncate text-white font-bold">${item.icon || '🎬'} <span class="theme-accent-text">${item.time}</span> - ${item.title}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-edit-idx="${idx}" class="adm-sched-edit px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold">تعديل</button>
+              <button type="button" data-del-idx="${idx}" class="adm-sched-del px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">حذف</button>
+            </div>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('.adm-sched-edit').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const it = items[Number(btn.dataset.editIdx)];
+            if (!it) return;
+            document.getElementById('admin-sched-time').value = it.time;
+            document.getElementById('admin-sched-icon').value = it.icon || '🎬';
+            document.getElementById('admin-sched-title').value = it.title;
+            document.getElementById('admin-sched-ep').value = it.ep;
+            document.getElementById('admin-sched-status').value = it.status || 'soon';
+            document.getElementById('admin-sched-desc').value = it.desc || '';
+          });
+        });
+        listEl.querySelectorAll('.adm-sched-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            scheduleData[dayKey].splice(Number(btn.dataset.delIdx), 1);
+            saveScheduleData(); renderSchedule(); renderAdminScheduleList(); showToast('تم حذف الخانة من جدول البث');
+          });
+        });
+      }
+
+      document.getElementById('admin-sched-day').addEventListener('change', renderAdminScheduleList);
+      document.getElementById('admin-save-sched-btn').addEventListener('click', () => {
+        const dayKey = document.getElementById('admin-sched-day').value;
+        const time = document.getElementById('admin-sched-time').value.trim();
+        const icon = document.getElementById('admin-sched-icon').value.trim() || '🎬';
+        const title = document.getElementById('admin-sched-title').value.trim();
+        const ep = document.getElementById('admin-sched-ep').value.trim() || 'حلقة خاصة';
+        const status = document.getElementById('admin-sched-status').value;
+        const desc = document.getElementById('admin-sched-desc').value.trim() || 'عرض مميز على قناة مُرادُورا.';
+        if (!time || !title) { showToast('أدخل التوقيت واسم العمل أولاً'); return; }
+        if (!scheduleData[dayKey]) scheduleData[dayKey] = [];
+        const existingIdx = scheduleData[dayKey].findIndex((x) => x.title === title && x.time === time);
+        const newEntry = { time, icon, title, ep, status, desc };
+        if (existingIdx >= 0) scheduleData[dayKey][existingIdx] = newEntry;
+        else scheduleData[dayKey].push(newEntry);
+        saveScheduleData(); renderSchedule(); renderAdminScheduleList(); broadcastSyncEvent('schedule_update', scheduleData);
+        document.getElementById('admin-sched-title').value = '';
+        document.getElementById('admin-sched-desc').value = '';
+        showToast('✅ تم حفظ الخانة وتوقيتها في جدول البث');
+      });
+
+      document.getElementById('admin-save-world-desc-btn').addEventListener('click', () => {
+        worldDescriptions.city = document.getElementById('admin-city-desc-input').value.trim() || worldDescriptions.city;
+        worldDescriptions.characters = document.getElementById('admin-chars-desc-input').value.trim() || worldDescriptions.characters;
+        try { localStorage.setItem('mouradora_world_desc_v1', JSON.stringify(worldDescriptions)); } catch (e) {}
+        saveRemoteState('world_desc', worldDescriptions); broadcastSyncEvent('world_desc_update', worldDescriptions);
+        renderWorldDescriptions(); showToast('✅ تم حفظ وصف عالم المدينة والشخصيات ومزامنته');
+      });
+
+      document.getElementById('admin-add-card-btn')?.addEventListener('click', () => {
+        const sec = document.getElementById('admin-card-section').value;
+        const title = document.getElementById('admin-card-title').value.trim();
+        const desc = document.getElementById('admin-card-desc').value.trim();
+        const fileInput = document.getElementById('admin-card-image');
+        const file = fileInput.files && fileInput.files[0];
+        if (!title || !desc) { showToast('أدخل العنوان والوصف التعريفي أولاً'); return; }
+        const pushCard = (imgData) => {
+          if (!sectionCards[sec]) sectionCards[sec] = [];
+          sectionCards[sec].unshift({ id: Date.now(), title, desc, img: imgData });
+          saveSectionCards(); saveRemoteState('section_cards', sectionCards); broadcastSyncEvent('cards_update', sectionCards);
+          renderSectionCards();
+          document.getElementById('admin-card-title').value = '';
+          document.getElementById('admin-card-desc').value = '';
+          fileInput.value = '';
+          showToast('✨ تم نشر البطاقة في القسم بنجاح!'); switchDrawerTab(sec);
+        };
+        if (file) { const reader = new FileReader(); reader.onload = (ev) => pushCard(ev.target.result); reader.readAsDataURL(file); }
+        else pushCard(`https://placehold.co/600x320/112240/fbbf24?text=${encodeURIComponent(title)}`);
+      });
+
+      const adminLockScreen = document.getElementById('admin-lock-screen');
+      const adminDashboard = document.getElementById('admin-dashboard');
+      const adminLoginError = document.getElementById('admin-login-error');
+      function updateAdminUI() {
+        adminLockScreen.classList.toggle('hidden', isOwnerLoggedIn);
+        adminDashboard.classList.toggle('hidden', !isOwnerLoggedIn);
+        renderSectionCards(); renderWorldDescriptions();
+        if (isOwnerLoggedIn) { renderAdminScheduleList(); renderTickerRequests(); }
+      }
+      updateAdminUI();
+
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pinInput = document.getElementById('admin-pin-input');
+        if (pinInput.value.trim() === ownerPin) {
+          isOwnerLoggedIn = true; sessionStorage.setItem('mouradora_owner_auth', 'true');
+          adminLoginError.classList.add('hidden'); pinInput.value = '';
+          updateAdminUI(); showToast('🔓 مرحباً بك يا مالك قناة مُرادُورا!');
+        } else adminLoginError.classList.remove('hidden');
+      });
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        isOwnerLoggedIn = false; sessionStorage.removeItem('mouradora_owner_auth');
+        updateAdminUI(); showToast('🔒 تم قفل لوحة المالك');
+      });
+
+      document.getElementById('admin-add-video-btn')?.addEventListener('click', () => {
+        const title = document.getElementById('admin-vid-title').value.trim();
+        const src = document.getElementById('admin-vid-url').value.trim();
+        if (!title || !src) { showToast('أدخل عنوان الفيلم ورابط الفيديو أولاً'); return; }
+        const isYT = isYouTubeUrl(src);
+        videoPlaylist.push({ title, genre: isYT ? 'بث يوتيوب • إدارة مُرادُورا' : 'بث خاص • إدارة مُرادُورا', src });
+        useCanvasFallback = false; canvas.classList.add('hidden');
+        loadVideoAtIndex(videoPlaylist.length - 1);
+        resetBroadcastEpochNow(); savePlaylistState(true);
+        saveRemoteState('live_channel_idx', currentVideoIdx);
+        broadcastSyncEvent('channel_idx', currentVideoIdx);
+        syncPlayerState();
+        document.getElementById('admin-vid-title').value = '';
+        document.getElementById('admin-vid-url').value = '';
+        showToast(isYT ? '📺 تم إضافة مقطع يوتيوب وبثه!' : '🎬 تم إضافة الفيديو وبثه لجميع الأجهزة!');
+      });
+
+      document.getElementById('admin-clear-playlist-btn')?.addEventListener('click', () => {
+        videoPlaylist = [];
+        currentVideoIdx = 0;
+        savePlaylistState(true);
+        loadVideoAtIndex(0);
+        showToast('🗑️ تم مسح قائمة التشغيل الحالية');
+      });
+
+      document.getElementById('admin-vid-file')?.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const title = document.getElementById('admin-vid-title').value.trim() || file.name.replace(/\.[^/.]+$/, '');
+        const fileInputEl = e.target;
+        useCanvasFallback = false; canvas.classList.add('hidden');
+        liveIframe.src = ''; liveIframe.classList.add('hidden'); liveVideo.classList.remove('hidden');
+
+        if (!isSupabaseConfigured()) {
+          videoPlaylist.push({ title, genre: 'مقطع محلي (غير مربوط بـ Supabase)', src: URL.createObjectURL(file) });
+          loadVideoAtIndex(videoPlaylist.length - 1);
+          fileInputEl.value = '';
+          showToast('⚠️ اربط Supabase أولاً لرفع المقاطع ومشاركتها مع كل الأجهزة.');
+          return;
+        }
+        showToast(`⏳ جاري رفع "${title}" إلى السحابة...`);
+        const uploadRes = await uploadVideoToSupabaseStorage(file, title);
+        if (uploadRes.ok) {
+          videoPlaylist.push({ title, genre: 'مقطع مرفوع من المالك • 24/7', src: uploadRes.publicUrl });
+          const newIdx = videoPlaylist.length - 1;
+          resetBroadcastEpochNow(); savePlaylistState(true);
+          saveRemoteState('live_channel_idx', newIdx);
+          broadcastSyncEvent('channel_idx', newIdx);
+          loadVideoAtIndex(newIdx); syncPlayerState();
+          document.getElementById('admin-vid-title').value = '';
+          fileInputEl.value = '';
+          showToast(`✅ تم رفع وبث "${title}" على كل الأجهزة!`);
+        } else {
+          videoPlaylist.push({ title, genre: 'مقطع محلي مؤقت', src: URL.createObjectURL(file) });
+          loadVideoAtIndex(videoPlaylist.length - 1);
+          fileInputEl.value = '';
+          showToast('⚠️ تعذر الرفع إلى Storage: تأكد من إنشاء Bucket باسم mouradora-videos.');
+        }
+      });
+
+      document.getElementById('admin-send-ticker-btn')?.addEventListener('click', () => {
+        const msg = document.getElementById('admin-ticker-input').value.trim();
+        if (!msg) return;
+        tickerMessages.unshift(`📢 إعلان الإدارة: ${msg}`);
+        saveTickerMessages(); renderTicker(); broadcastSyncEvent('ticker_update', tickerMessages);
+        if (!isTickerVisible) toggleTicker();
+        document.getElementById('admin-ticker-input').value = '';
+        showToast('📢 تم نشر إعلان الإدارة!');
+      });
+      document.getElementById('admin-clear-ticker-btn')?.addEventListener('click', () => {
+        tickerMessages = ['🌟 أهلاً بكم في قناة مُرادُورا للأنيميشن المباشر!'];
+        saveTickerMessages(); renderTicker(); broadcastSyncEvent('ticker_update', tickerMessages);
+        showToast('تم مسح رسائل الشريط الإخباري');
+      });
+      document.getElementById('admin-clear-chat-btn')?.addEventListener('click', () => {
+        chatHistory = []; try { localStorage.removeItem('mouradora_chat_history_v1'); } catch (e) {}
+        saveRemoteState('chat_history', []); broadcastSyncEvent('chat_clear', {});
+        chatFeed.innerHTML = ''; showToast('تم مسح جميع رسائل الدردشة');
+      });
+      document.getElementById('admin-save-pin-btn')?.addEventListener('click', () => {
+        const newPin = document.getElementById('admin-new-pin').value.trim();
+        if (newPin.length < 4) { showToast('يجب أن يكون الرمز 4 خانات على الأقل'); return; }
+        ownerPin = newPin; localStorage.setItem('mouradora_owner_pin', ownerPin);
+        document.getElementById('admin-new-pin').value = '';
+        showToast('🔑 تم تحديث رمز مرور المالك بنجاح!');
+      });
+
+      function renderTicker() {
+        if (!tickerTrack) return;
+        const chunk = tickerMessages.map((msg) => `<span class="inline-flex items-center gap-2 shrink-0">${msg}<span class="theme-accent-text mx-4">❖</span></span>`).join('');
+        tickerTrack.innerHTML = chunk + chunk;
+      }
+      document.getElementById('ticker-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ticker-name-input').value.trim() || 'مشاهد مُرادُورا';
+        const msg = document.getElementById('ticker-msg-input').value.trim();
+        if (!msg) return;
+        const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        pendingTickerRequests.unshift({ id: Date.now(), name, msg, time });
+        saveTickerRequests(); renderTickerRequests();
+        broadcastSyncEvent('ticker_request', { id: pendingTickerRequests[0].id, name, msg, time });
+        document.getElementById('ticker-msg-input').value = '';
+        showToast('📨 تم إرسال طلبك للمالك! سيُنشر على الشريط بعد الموافقة.');
+      });
+
+      function appendChatMessage(name, msg, avatar = '🌟', isMe = false) {
+        const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        const div = document.createElement('div');
+        div.className = `p-3 rounded-2xl border text-xs sm:text-sm ${isMe ? 'theme-soft-bg mr-3' : 'theme-surface-deep border-white/10 ml-2'}`;
+        div.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-full theme-surface border theme-accent-border flex items-center justify-center shrink-0 text-base">${avatar}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <span class="font-extrabold theme-accent-text">${name} ${isMe ? '(أنت)' : ''}</span>
+                <span class="text-[10px] text-slate-400 tabular-nums">${time}</span>
+              </div>
+              <p class="text-slate-100 leading-relaxed break-words">${msg}</p>
+            </div>
+          </div>`;
+        chatFeed.appendChild(div);
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      }
+
+      if (chatHistory.length > 0) renderChatHistory();
+      else simulatedChatPool.slice(0, 3).forEach((m) => appendChatMessage(m.name, m.msg, m.avatar));
+      setInterval(() => {
+        const pick = simulatedChatPool[Math.floor(Math.random() * simulatedChatPool.length)];
+        appendChatMessage(pick.name, pick.msg, pick.avatar);
+      }, 9000);
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('chat-name-input').value.trim() || 'مشاهد';
+        const msg = document.getElementById('chat-msg-input').value.trim();
+        if (!msg) return;
+        const myAvatar = document.body.classList.contains('theme-girls') ? '🌸' : '⚡';
+        const newMsg = { id: Date.now(), name, msg, avatar: myAvatar, senderId: FOLLOWER_CLIENT_ID };
+        chatHistory.push(newMsg); saveChatHistory();
+        appendChatMessage(name, msg, myAvatar, true);
+        broadcastSyncEvent('chat_message', newMsg); trackMessage();
+        document.getElementById('chat-msg-input').value = '';
+      });
+      document.querySelectorAll('.emoji-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('chat-msg-input');
+          input.value += btn.textContent; input.focus();
+        });
+      });
+
+      function renderSchedule() {
+        const items = scheduleData[currentScheduleDay] || [];
+        if (!items.length) {
+          scheduleList.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">لا توجد برامج مضافة في جدول البث بعد.</p>';
+          return;
+        }
+        scheduleList.innerHTML = items.map((item, idx) => `
+          <div data-sched-idx="${idx}" class="sched-item cursor-pointer p-3.5 rounded-2xl theme-surface-deep hover:brightness-110 border theme-accent-border transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl theme-soft-bg border flex items-center justify-center text-xl shrink-0">${item.icon || '🎬'}</div>
+              <div class="shrink-0 px-2.5 py-1 rounded-xl bg-black/30 text-xs font-black theme-accent-text tabular-nums">${item.time}</div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm text-white truncate">${item.title}</div>
+                <div class="text-xs text-slate-300">${item.ep}</div>
+              </div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold theme-soft-bg theme-accent-text border">
+              ${item.status === 'now' ? 'يُعرض الآن' : item.status === 'rerun' ? 'إعادة' : 'قريباً'}
+            </span>
+          </div>`).join('');
+        document.querySelectorAll('.sched-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const item = items[Number(el.dataset.schedIdx)];
+            if (!item) return;
+            document.getElementById('modal-title').textContent = `${item.icon || '🎬'} ${item.title}`;
+            document.getElementById('modal-meta').textContent = `${item.time} • ${item.ep}`;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-badge').textContent = item.status === 'now' ? 'يُعرض الآن' : item.status === 'rerun' ? 'إعادة' : 'قريباً';
+            document.getElementById('schedule-modal').classList.remove('hidden');
+          });
+        });
+      }
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => document.getElementById('schedule-modal').classList.add('hidden'));
+      document.getElementById('modal-close-secondary').addEventListener('click', () => document.getElementById('schedule-modal').classList.add('hidden'));
+      document.getElementById('modal-remind-btn').addEventListener('click', () => {
+        showToast('🔔 تم تفعيل التذكير قبل العرض!');
+        document.getElementById('schedule-modal').classList.add('hidden');
+      });
+      document.getElementById('tab-today').addEventListener('click', () => {
+        currentScheduleDay = 'today';
+        document.getElementById('tab-today').className = 'px-4 py-1.5 rounded-lg theme-accent-btn text-xs font-black transition';
+        document.getElementById('tab-tomorrow').className = 'px-4 py-1.5 rounded-lg text-slate-300 text-xs font-bold transition';
+        renderSchedule();
+      });
+      document.getElementById('tab-tomorrow').addEventListener('click', () => {
+        currentScheduleDay = 'tomorrow';
+        document.getElementById('tab-tomorrow').className = 'px-4 py-1.5 rounded-lg theme-accent-btn text-xs font-black transition';
+        document.getElementById('tab-today').className = 'px-4 py-1.5 rounded-lg text-slate-300 text-xs font-bold transition';
+        renderSchedule();
+      });
+
+      function renderSuggestions() {
+        const sorted = [...suggestions].sort((a, b) => b.votes - a.votes);
+        suggestionsList.innerHTML = sorted.map((s) => `
+          <div class="p-3 rounded-2xl theme-surface-deep border theme-accent-border flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-white truncate">${s.title}</div>
+              <span class="text-[11px] text-slate-300">${s.type}</span>
+            </div>
+            <button data-vote-id="${s.id}" type="button" class="vote-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-black transition active:scale-95 ${s.voted ? 'theme-accent-btn border-transparent' : 'theme-soft-bg text-white'}">
+              <span>▲</span><span class="tabular-nums">${s.votes}</span>
+            </button>
+          </div>`).join('');
+        document.querySelectorAll('.vote-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = suggestions.find((x) => x.id === Number(btn.dataset.voteId));
+            if (!item) return;
+            item.voted = !item.voted;
+            item.votes += item.voted ? 1 : -1;
+            if (item.voted) trackVote();
+            try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+            saveRemoteState('suggestions_data', suggestions);
+            broadcastSyncEvent('suggestions_update', suggestions);
+            renderSuggestions();
+            if (item.voted) showToast(`👍 تم التصويت لـ "${item.title}"`);
+          });
+        });
+      }
+      document.getElementById('suggest-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('suggest-title-input').value.trim();
+        const type = document.getElementById('suggest-type-select').value;
+        if (!title) return;
+        suggestions.push({ id: Date.now(), title, type, votes: 1, voted: true });
+        trackVote();
+        try { localStorage.setItem('mouradora_suggestions_v1', JSON.stringify(suggestions)); } catch (e) {}
+        saveRemoteState('suggestions_data', suggestions);
+        broadcastSyncEvent('suggestions_update', suggestions);
+        document.getElementById('suggest-title-input').value = '';
+        renderSuggestions(); showToast('🚀 تم إضافة اقتراحك إلى قائمة مُرادُورا!');
+      });
+
+      setInterval(() => { const clk = document.getElementById('screen-clock'); if (clk) clk.textContent = new Date().toLocaleTimeString('en-GB'); }, 1000);
+      setInterval(() => {
+        onlineCount = Math.max(1200, onlineCount + Math.floor(Math.random() * 11) - 5);
+        const cnt = document.getElementById('chat-online-count'); if (cnt) cnt.textContent = onlineCount.toLocaleString('en-US');
+      }, 5000);
+
+      window.addEventListener('resize', resizeCanvas);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) applyMasterClockSync(false); });
+
+      renderTicker(); renderSchedule(); renderSuggestions(); renderWorldDescriptions();
+      renderSectionCards(); renderTickerRequests(); renderUserUI(); applyUiLabels();
+      resizeCanvas(); animateBroadcastCanvas(); initRealtimeSync();
+      ensureBroadcastEpoch(); startMasterClockLoop();
+      if (liveVideo) {
+        liveVideo.addEventListener('playing', () => { consecutiveVideoErrors = 0; });
+        liveVideo.addEventListener('ended', () => {
+          if (videoPlaylist.length) loadVideoAtIndex((currentVideoIdx + 1) % videoPlaylist.length, { startSec: 0 });
+        });
+      }
+      applyMasterClockSync(true);
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlInp = document.getElementById('custom-sb-url');
+      const keyInp = document.getElementById('custom-sb-key');
+      const statusEl = document.getElementById('custom-sb-status');
+      const connectBtn = document.getElementById('custom-sb-connect-btn');
+      const copyBtn = document.getElementById('custom-sb-copy-link-btn');
+      const STORAGE_KEY = 'mouradora_supabase_override_v1';
+
+      function updateStatus(isLinked) {
+        if (!statusEl) return;
+        if (isLinked) {
+          statusEl.textContent = 'متصل ✓';
+          statusEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        } else {
+          statusEl.textContent = 'غير مربوط';
+          statusEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        }
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qUrl = params.get('sb_url'), qKey = params.get('sb_key');
+        if (qUrl && qKey) {
+          if (urlInp) urlInp.value = qUrl.trim();
+          if (keyInp) keyInp.value = qKey.trim();
+          updateStatus(true);
+        } else {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved && saved.supabaseUrl && saved.supabaseAnonKey) {
+            if (urlInp) urlInp.value = saved.supabaseUrl;
+            if (keyInp) keyInp.value = saved.supabaseAnonKey;
+            updateStatus(Boolean(saved.enabled));
+          }
+        }
+      } catch (e) {}
+
+      connectBtn?.addEventListener('click', () => {
+        const u = (urlInp?.value || '').trim(), k = (keyInp?.value || '').trim();
+        if (!u || !k) { alert('أدخل Project URL والمفتاح العام (anon / publishable key) أولًا.'); return; }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ supabaseUrl: u, supabaseAnonKey: k, enabled: true })); } catch (e) {}
+        updateStatus(true);
+        const base = window.location.origin + window.location.pathname;
+        const cleanU = u.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+        window.location.href = `${base}?sb_url=${encodeURIComponent(cleanU)}&sb_key=${encodeURIComponent(k)}`;
+      });
+
+      const copySqlBtn = document.getElementById('custom-sb-copy-sql-btn');
+      const supabaseSetupSql = `create table if not exists public.mouradora_state (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table public.mouradora_state enable row level security;
+drop policy if exists "mouradora_state_all" on public.mouradora_state;
+create policy "mouradora_state_all" on public.mouradora_state for all using (true) with check (true);
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'mouradora_state') then
+    alter publication supabase_realtime add table public.mouradora_state;
+  end if;
+end $$;
+insert into storage.buckets (id, name, public) values ('mouradora-videos', 'mouradora-videos', true) on conflict (id) do nothing;`;
+
+      copySqlBtn?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(supabaseSetupSql); alert('تم نسخ كود SQL! الصقه في Supabase SQL Editor ثم اضغط Run.'); }
+        catch (e) { window.prompt('انسخ كود SQL التالي:', supabaseSetupSql); }
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const u = (urlInp?.value || '').trim(), k = (keyInp?.value || '').trim();
+        if (!u || !k) { alert('احفظ بيانات الربط أولًا قبل نسخ الرابط.'); return; }
+        const base = window.location.origin + window.location.pathname;
+        const cleanU = u.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+        const shareUrl = `${base}?sb_url=${encodeURIComponent(cleanU)}&sb_key=${encodeURIComponent(k)}`;
+        try { await navigator.clipboard.writeText(shareUrl); alert('تم نسخ رابط المشاركة الجاهز!'); }
+        catch (e) { window.prompt('انسخ الرابط التالي:', shareUrl); }
+      });
+    });
+  </script>
+</body>
+</html>
